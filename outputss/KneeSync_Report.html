@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KneeSync - Smart Knee Rehabilitation Sleeve - Project Report</title>
+<style>
+  /* ── PRINT-FRIENDLY REPORT CSS ──────────────────────────────────────── */
+  @page {
+    size: A4;
+    margin: 25mm 20mm 25mm 20mm;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 12pt;
+    line-height: 1.7;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .report-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 30px;
+  }
+
+  /* Title page */
+  .title-page {
+    text-align: center;
+    page-break-after: always;
+    padding-top: 120px;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .title-page h1 {
+    font-size: 28pt;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .title-page .subtitle {
+    font-size: 16pt;
+    color: #555;
+    margin-bottom: 60px;
+    font-style: italic;
+  }
+
+  .title-page .institution {
+    font-size: 14pt;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  .title-page .course {
+    font-size: 12pt;
+    color: #555;
+    margin-bottom: 40px;
+  }
+
+  .title-page .participants {
+    text-align: left;
+    display: inline-block;
+    margin-bottom: 40px;
+  }
+
+  .title-page .participants h3 {
+    font-size: 12pt;
+    color: #555;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: normal;
+  }
+
+  .title-page .participants table {
+    border-collapse: collapse;
+  }
+
+  .title-page .participants td {
+    padding: 4px 16px 4px 0;
+    font-size: 12pt;
+  }
+
+  .title-page .date {
+    font-size: 12pt;
+    color: #777;
+    margin-top: 30px;
+  }
+
+  /* Section headings */
+  h2 {
+    font-size: 18pt;
+    color: #1a1a1a;
+    border-bottom: 2px solid #333;
+    padding-bottom: 6px;
+    margin-top: 36px;
+    margin-bottom: 16px;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 14pt;
+    color: #2a2a2a;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+
+  h4 {
+    font-size: 12pt;
+    color: #333;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  p {
+    text-align: justify;
+    margin-bottom: 10px;
+  }
+
+  /* Tables */
+  table.component-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 11pt;
+    page-break-inside: avoid;
+  }
+
+  table.component-table th,
+  table.component-table td {
+    border: 1px solid #999;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  table.component-table th {
+    background: #f0f0f0;
+    font-weight: bold;
+    color: #1a1a1a;
+  }
+
+  table.component-table tr:nth-child(even) {
+    background: #fafafa;
+  }
+
+  /* Figures */
+  .figure {
+    text-align: center;
+    margin: 24px 0;
+    page-break-inside: avoid;
+  }
+
+  .figure img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ccc;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+
+  .figure .caption {
+    font-size: 10pt;
+    color: #555;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* Code blocks */
+  .code-section {
+    page-break-before: always;
+  }
+
+  pre {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8pt;
+    line-height: 1.4;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    page-break-inside: auto;
+  }
+
+  code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  .code-file-header {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 11pt;
+    font-weight: bold;
+    background: #e8e8e8;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    padding: 8px 16px;
+    color: #333;
+    margin-top: 20px;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .code-file-header + pre {
+    margin-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  /* Lists */
+  ul, ol {
+    margin-bottom: 12px;
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  /* Circuit diagram table */
+  table.circuit-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 11pt;
+  }
+
+  table.circuit-table th,
+  table.circuit-table td {
+    border: 1px solid #999;
+    padding: 6px 12px;
+    text-align: left;
+  }
+
+  table.circuit-table th {
+    background: #f0f0f0;
+    font-weight: bold;
+  }
+
+  /* TOC */
+  .toc {
+    page-break-after: always;
+  }
+
+  .toc h2 {
+    border-bottom: 2px solid #333;
+  }
+
+  .toc ol {
+    list-style: none;
+    padding-left: 0;
+    font-size: 12pt;
+  }
+
+  .toc ol li {
+    padding: 6px 0;
+    border-bottom: 1px dotted #ccc;
+  }
+
+  .toc ol li span.toc-num {
+    font-weight: bold;
+    margin-right: 8px;
+  }
+
+  /* Page breaks before major sections */
+  .section-break {
+    page-break-before: always;
+  }
+
+  /* Link styling */
+  a {
+    color: #0055aa;
+    text-decoration: underline;
+  }
+
+  /* Print overrides */
+  @media print {
+    body {
+      font-size: 11pt;
+    }
+
+    .report-container {
+      padding: 0;
+      max-width: 100%;
+    }
+
+    pre {
+      font-size: 7pt;
+      line-height: 1.3;
+    }
+
+    .figure img {
+      max-height: 400px;
+      object-fit: contain;
+    }
+
+    a {
+      color: #000;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="report-container">
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- TITLE PAGE                                                            -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<div class="title-page">
+  <h1>KneeSync</h1>
+  <div class="subtitle">Smart Knee Rehabilitation Sleeve</div>
+  <div class="subtitle" style="font-size:12pt; margin-bottom:40px;">An IoT-Based Real-Time Monitoring System for Post-Surgical Knee Rehabilitation</div>
+
+  <div class="institution">Vellore Institute of Technology (VIT), Vellore</div>
+  <div class="course">School of Computer Science and Engineering</div>
+  <div class="course">Internet of Things (IoT) Project</div>
+
+  <div class="participants">
+    <h3>Submitted By</h3>
+    <table>
+      <tr><td><strong>Raghav Goyal</strong></td><td>23BIT0436</td></tr>
+      <tr><td><strong>Krish Agarwal</strong></td><td>23BIT0427</td></tr>
+      <tr><td><strong>Samarth Khandelwal</strong></td><td>23BIT0051</td></tr>
+      <tr><td><strong>Nakul Thombare</strong></td><td>23BIT0013</td></tr>
+    </table>
+  </div>
+
+  <div class="date">April 2026</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- TABLE OF CONTENTS                                                     -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><span class="toc-num">1.</span> Abstract</li>
+    <li><span class="toc-num">2.</span> Innovation</li>
+    <li><span class="toc-num">3.</span> Components</li>
+    <li><span class="toc-num">4.</span> Circuit Diagram</li>
+    <li><span class="toc-num">5.</span> Explanation of Modules and Functionality</li>
+    <li style="padding-left:24px;">5.1 Sensor Module</li>
+    <li style="padding-left:24px;">5.2 Calibration Module</li>
+    <li style="padding-left:24px;">5.3 Rep Counting State Machine</li>
+    <li style="padding-left:24px;">5.4 Feedback Module (LED and Vibration Motor)</li>
+    <li style="padding-left:24px;">5.5 Communication Module (BLE, WiFi, Serial)</li>
+    <li style="padding-left:24px;">5.6 Flask Backend Server</li>
+    <li style="padding-left:24px;">5.7 Machine Learning Classification Engine</li>
+    <li style="padding-left:24px;">5.8 Web Dashboard</li>
+    <li style="padding-left:24px;">5.9 Simulation Layer</li>
+    <li><span class="toc-num">6.</span> Screenshots of Implementation</li>
+    <li><span class="toc-num">7.</span> Video Demonstration Link</li>
+    <li><span class="toc-num">8.</span> Implementation Code</li>
+    <li><span class="toc-num">Appendix.</span> Hardware Requirement Form</li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 1. ABSTRACT                                                           -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2>1. Abstract</h2>
+<p>
+Post-surgical knee rehabilitation is a critical phase in recovery from procedures such as ACL reconstruction and total knee replacement. Conventional rehabilitation protocols rely on periodic clinical visits where the physiotherapist manually assesses the patient's range of motion (ROM), with no continuous monitoring between sessions. This gap leads to under-rehabilitation, over-extension injuries, and delayed detection of post-operative complications such as joint inflammation.
+</p>
+<p>
+KneeSync is an IoT-enabled smart knee sleeve that addresses these limitations by providing continuous, real-time monitoring of three key physiological parameters: knee flexion angle (via a flex sensor), joint surface temperature (via an MLX90614 infrared sensor), and heart rate (via a MAX30102 photoplethysmography sensor). The sleeve is built around an ESP32 microcontroller that processes sensor data on-device, provides immediate haptic and visual feedback through an RGB LED and vibration motor, and transmits data wirelessly via Bluetooth Low Energy (BLE) or WiFi to a cloud-hosted dashboard.
+</p>
+<p>
+The backend server runs a Random Forest machine learning classifier trained on six derived features to categorise the patient's physiological state into one of six clinical classes: Normal, Mild Exertion, Over-Exertion, Joint Inflammation, Combined Stress, and Circulation Alert. The classification result, along with a severity level and recommended clinical action, is pushed in real time to a web-based dashboard that supports live session monitoring, multi-session history tracking, and a multi-patient doctor review panel. A complete Wokwi-based simulation environment was developed in parallel to enable testing and demonstration without physical hardware.
+</p>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 2. INNOVATION                                                         -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 class="section-break">2. Innovation</h2>
+<p>
+KneeSync introduces several novel aspects that distinguish it from existing rehabilitation monitoring devices:
+</p>
+<ol>
+  <li><strong>Multi-Sensor Fusion in a Single Wearable:</strong> Unlike devices that track only joint angle, KneeSync simultaneously monitors flexion angle, joint surface temperature, and heart rate within a compact knee sleeve form factor. This fusion enables detection of conditions (such as inflammation or circulatory compromise) that a single-parameter device would miss.</li>
+
+  <li><strong>On-Server Machine Learning Classification:</strong> A Random Forest classifier (200 estimators, max depth 8) trained on synthetically generated physiological data classifies the patient's state into six clinically meaningful categories. The model operates on six engineered features derived from BPM and temperature, providing severity-graded alerts with confidence scores and actionable recommendations.</li>
+
+  <li><strong>Real-Time Actuator Feedback on the Sleeve:</strong> The device provides immediate feedback without requiring the patient to look at a screen. An RGB LED indicates exercise state (blue for bending, green for target zone, red for over-extension), while a vibration motor delivers haptic alerts (single buzz for target reached, double buzz for over-extension warning, triple buzz for set completion).</li>
+
+  <li><strong>Four-Phase Rep Counting State Machine:</strong> A robust state machine (EXTENDED, FLEXING, FLEXED, EXTENDING) ensures that only complete, full-cycle movements are counted as repetitions. This eliminates false counts from noise, partial movements, or sensor jitter.</li>
+
+  <li><strong>Temperature Delta-Based Swelling Detection:</strong> Rather than using absolute temperature thresholds, KneeSync measures the deviation from the patient's own resting baseline (captured during calibration). A delta exceeding 1.5 degrees Celsius triggers an inflammation alert, following clinical literature (Petrofsky et al., 2012).</li>
+
+  <li><strong>Doctor Panel with Multi-Patient Monitoring:</strong> The web dashboard includes a dedicated doctor review panel showing all active patients, their current ROM, target progress, compliance status, and flagged alerts requiring clinical attention.</li>
+
+  <li><strong>Full Simulation Environment:</strong> A Wokwi-based circuit simulator with mathematically modelled sensors replicates the complete hardware behaviour, enabling demonstration, testing, and development without physical components.</li>
+</ol>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 3. COMPONENTS                                                        -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 class="section-break">3. Components</h2>
+<p>
+The following table lists all hardware components used in the KneeSync system.
+</p>
+
+<table class="component-table">
+  <thead>
+    <tr>
+      <th>S.No.</th>
+      <th>Component Name</th>
+      <th>Model</th>
+      <th>Quantity</th>
+      <th>Purpose in Project</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Flex Sensor</td>
+      <td>Spectra Symbol FS-L-0112</td>
+      <td>1</td>
+      <td>Detects knee bending angle during rehabilitation exercise</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Microcontroller</td>
+      <td>ESP32</td>
+      <td>1</td>
+      <td>Processes sensor data and performs all calculations</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Temperature Sensor</td>
+      <td>MLX90614</td>
+      <td>1</td>
+      <td>Measures knee surface temperature to detect swelling</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Heart Rate Sensor</td>
+      <td>MAX30102</td>
+      <td>1</td>
+      <td>Monitors patient heart rate during exercise</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Fixed Resistor</td>
+      <td>10k Ohm</td>
+      <td>1</td>
+      <td>Used in voltage divider circuit with flex sensor</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>LED Indicators</td>
+      <td>Standard LEDs</td>
+      <td>3</td>
+      <td>Provide visual feedback for working, target, and danger zones</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Vibration Motor</td>
+      <td>Mini vibration motor</td>
+      <td>1</td>
+      <td>Gives vibration feedback when target angle is reached or exceeded</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Battery</td>
+      <td>Li-ion Battery</td>
+      <td>1</td>
+      <td>Provides portable power to the system</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Connecting Wires</td>
+      <td>Jumper wires</td>
+      <td>Assorted</td>
+      <td>Used for connecting sensors and components</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>Knee Sleeve</td>
+      <td>Elastic knee brace</td>
+      <td>1</td>
+      <td>Holds sensors securely around the knee</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3.1 Estimated Cost</h3>
+<table class="component-table">
+  <thead>
+    <tr>
+      <th>Component Category</th>
+      <th>Estimated Cost (INR)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Sensors</td><td>1,600</td></tr>
+    <tr><td>Microcontroller</td><td>650</td></tr>
+    <tr><td>Actuators</td><td>150</td></tr>
+    <tr><td>Miscellaneous</td><td>1,000</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>3,400</strong></td></tr>
+  </tbody>
+</table>
+
+<p>
+The Hardware Requirement Form detailing procurement specifications is included as <code>comp1.pdf</code> in the project deliverables (see Appendix).
+</p>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 4. CIRCUIT DIAGRAM                                                    -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 class="section-break">4. Circuit Diagram</h2>
+
+<h3>4.1 System Circuit Diagram</h3>
+<p>
+The following diagram illustrates the complete circuit layout of the KneeSync system, showing the ESP32 microcontroller at the centre with all sensors, actuators, and power connections.
+</p>
+
+<div class="figure" style="padding:20px 0;">
+<svg viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:Consolas,'Courier New',monospace;font-size:11px;">
+  <!-- Background -->
+  <rect width="820" height="520" fill="#fafafa" rx="8"/>
+
+  <!-- ESP32 MCU -->
+  <rect x="310" y="160" width="200" height="200" rx="10" fill="#2d3436" stroke="#636e72" stroke-width="2"/>
+  <text x="410" y="195" text-anchor="middle" fill="#00e5ff" font-size="16" font-weight="bold">ESP32</text>
+  <text x="410" y="215" text-anchor="middle" fill="#b2bec3" font-size="10">DevKit V1</text>
+  <!-- ESP32 Pins Left -->
+  <text x="320" y="255" fill="#dfe6e9" font-size="9">GPIO 34 (ADC)</text>
+  <text x="320" y="275" fill="#dfe6e9" font-size="9">GPIO 21 (SDA)</text>
+  <text x="320" y="295" fill="#dfe6e9" font-size="9">GPIO 22 (SCL)</text>
+  <text x="320" y="315" fill="#dfe6e9" font-size="9">3V3</text>
+  <text x="320" y="335" fill="#dfe6e9" font-size="9">GND</text>
+  <!-- ESP32 Pins Right -->
+  <text x="500" y="255" fill="#dfe6e9" font-size="9" text-anchor="end">GPIO 18</text>
+  <text x="500" y="275" fill="#dfe6e9" font-size="9" text-anchor="end">GPIO 19</text>
+  <text x="500" y="295" fill="#dfe6e9" font-size="9" text-anchor="end">GPIO 21</text>
+  <text x="500" y="315" fill="#dfe6e9" font-size="9" text-anchor="end">GPIO 5</text>
+
+  <!-- ── FLEX SENSOR (top-left) ── -->
+  <rect x="40" y="30" width="180" height="80" rx="8" fill="#fff" stroke="#e17055" stroke-width="2"/>
+  <text x="130" y="58" text-anchor="middle" fill="#e17055" font-weight="bold" font-size="12">FLEX SENSOR</text>
+  <text x="130" y="75" text-anchor="middle" fill="#636e72" font-size="9">Spectra Symbol FS-L-0112</text>
+  <text x="130" y="95" text-anchor="middle" fill="#636e72" font-size="9">Analog Out (0-3.3V)</text>
+  <!-- 10k Resistor -->
+  <rect x="100" y="130" width="60" height="30" rx="4" fill="#ffeaa7" stroke="#fdcb6e" stroke-width="1.5"/>
+  <text x="130" y="150" text-anchor="middle" fill="#636e72" font-size="9">10k Ohm</text>
+  <!-- Wires from Flex to ESP32 -->
+  <line x1="130" y1="110" x2="130" y2="130" stroke="#e17055" stroke-width="1.5"/>
+  <line x1="130" y1="160" x2="130" y2="250" stroke="#e17055" stroke-width="1.5"/>
+  <line x1="130" y1="250" x2="310" y2="250" stroke="#e17055" stroke-width="1.5"/>
+  <circle cx="310" cy="250" r="3" fill="#e17055"/>
+
+  <!-- ── MLX90614 TEMP SENSOR (left-centre) ── -->
+  <rect x="40" y="200" width="180" height="70" rx="8" fill="#fff" stroke="#0984e3" stroke-width="2"/>
+  <text x="130" y="225" text-anchor="middle" fill="#0984e3" font-weight="bold" font-size="12">MLX90614</text>
+  <text x="130" y="242" text-anchor="middle" fill="#636e72" font-size="9">IR Temperature Sensor</text>
+  <text x="130" y="258" text-anchor="middle" fill="#636e72" font-size="9">I2C (SDA/SCL)</text>
+  <!-- Wires -->
+  <line x1="220" y1="225" x2="270" y2="225" stroke="#0984e3" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="270" y1="225" x2="270" y2="270" stroke="#0984e3" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="270" y1="270" x2="310" y2="270" stroke="#0984e3" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <circle cx="310" cy="270" r="3" fill="#0984e3"/>
+  <line x1="220" y1="245" x2="280" y2="245" stroke="#6c5ce7" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="280" y1="245" x2="280" y2="290" stroke="#6c5ce7" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="280" y1="290" x2="310" y2="290" stroke="#6c5ce7" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <circle cx="310" cy="290" r="3" fill="#6c5ce7"/>
+
+  <!-- ── MAX30102 HR SENSOR (bottom-left) ── -->
+  <rect x="40" y="310" width="180" height="70" rx="8" fill="#fff" stroke="#d63031" stroke-width="2"/>
+  <text x="130" y="335" text-anchor="middle" fill="#d63031" font-weight="bold" font-size="12">MAX30102</text>
+  <text x="130" y="352" text-anchor="middle" fill="#636e72" font-size="9">Heart Rate / SpO2 Sensor</text>
+  <text x="130" y="368" text-anchor="middle" fill="#636e72" font-size="9">I2C (SDA/SCL)</text>
+  <!-- Wires (shared I2C bus) -->
+  <line x1="220" y1="340" x2="270" y2="340" stroke="#0984e3" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="270" y1="270" x2="270" y2="340" stroke="#0984e3" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="220" y1="358" x2="280" y2="358" stroke="#6c5ce7" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="280" y1="290" x2="280" y2="358" stroke="#6c5ce7" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+  <!-- I2C Bus Labels -->
+  <text x="260" y="265" fill="#0984e3" font-size="8">SDA</text>
+  <text x="283" y="285" fill="#6c5ce7" font-size="8">SCL</text>
+
+  <!-- ── RED LED (top-right) ── -->
+  <rect x="580" y="170" width="100" height="50" rx="8" fill="#fff" stroke="#ff7675" stroke-width="2"/>
+  <circle cx="610" cy="195" r="10" fill="#ff7675"/>
+  <text x="650" y="200" text-anchor="middle" fill="#636e72" font-size="10">Red LED</text>
+  <line x1="510" y1="250" x2="545" y2="250" stroke="#ff7675" stroke-width="1.5"/>
+  <line x1="545" y1="250" x2="545" y2="195" stroke="#ff7675" stroke-width="1.5"/>
+  <line x1="545" y1="195" x2="580" y2="195" stroke="#ff7675" stroke-width="1.5"/>
+  <circle cx="510" cy="250" r="3" fill="#ff7675"/>
+
+  <!-- ── GREEN LED ── -->
+  <rect x="580" y="235" width="100" height="50" rx="8" fill="#fff" stroke="#00b894" stroke-width="2"/>
+  <circle cx="610" cy="260" r="10" fill="#00b894"/>
+  <text x="650" y="265" text-anchor="middle" fill="#636e72" font-size="10">Green LED</text>
+  <line x1="510" y1="270" x2="555" y2="270" stroke="#00b894" stroke-width="1.5"/>
+  <line x1="555" y1="270" x2="555" y2="260" stroke="#00b894" stroke-width="1.5"/>
+  <line x1="555" y1="260" x2="580" y2="260" stroke="#00b894" stroke-width="1.5"/>
+  <circle cx="510" cy="270" r="3" fill="#00b894"/>
+
+  <!-- ── BLUE LED ── -->
+  <rect x="580" y="300" width="100" height="50" rx="8" fill="#fff" stroke="#74b9ff" stroke-width="2"/>
+  <circle cx="610" cy="325" r="10" fill="#74b9ff"/>
+  <text x="650" y="330" text-anchor="middle" fill="#636e72" font-size="10">Blue LED</text>
+  <line x1="510" y1="290" x2="565" y2="290" stroke="#74b9ff" stroke-width="1.5"/>
+  <line x1="565" y1="290" x2="565" y2="325" stroke="#74b9ff" stroke-width="1.5"/>
+  <line x1="565" y1="325" x2="580" y2="325" stroke="#74b9ff" stroke-width="1.5"/>
+  <circle cx="510" cy="290" r="3" fill="#74b9ff"/>
+
+  <!-- ── VIBRATION MOTOR (bottom-right) ── -->
+  <rect x="580" y="375" width="140" height="55" rx="8" fill="#fff" stroke="#fdcb6e" stroke-width="2"/>
+  <text x="650" y="400" text-anchor="middle" fill="#fdcb6e" font-weight="bold" font-size="12">VIBRATION</text>
+  <text x="650" y="418" text-anchor="middle" fill="#636e72" font-size="9">Mini Motor (GPIO 5)</text>
+  <line x1="510" y1="310" x2="540" y2="310" stroke="#fdcb6e" stroke-width="1.5"/>
+  <line x1="540" y1="310" x2="540" y2="400" stroke="#fdcb6e" stroke-width="1.5"/>
+  <line x1="540" y1="400" x2="580" y2="400" stroke="#fdcb6e" stroke-width="1.5"/>
+  <circle cx="510" cy="310" r="3" fill="#fdcb6e"/>
+
+  <!-- ── POWER: Li-ion Battery (bottom-centre) ── -->
+  <rect x="310" y="420" width="200" height="60" rx="8" fill="#fff" stroke="#a29bfe" stroke-width="2"/>
+  <text x="410" y="445" text-anchor="middle" fill="#a29bfe" font-weight="bold" font-size="12">Li-ion BATTERY</text>
+  <text x="410" y="465" text-anchor="middle" fill="#636e72" font-size="9">3.7V &rarr; 3.3V Regulator &rarr; ESP32</text>
+  <line x1="410" y1="360" x2="410" y2="420" stroke="#a29bfe" stroke-width="2"/>
+  <circle cx="410" cy="360" r="3" fill="#a29bfe"/>
+
+  <!-- ── GND BUS (bottom) ── -->
+  <line x1="90" y1="470" x2="730" y2="470" stroke="#2d3436" stroke-width="2.5"/>
+  <text x="60" y="475" fill="#2d3436" font-size="10" font-weight="bold">GND</text>
+  <!-- GND stubs -->
+  <line x1="130" y1="380" x2="130" y2="470" stroke="#2d3436" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="680" y1="350" x2="680" y2="470" stroke="#2d3436" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="680" y1="220" x2="720" y2="220" stroke="#2d3436" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="720" y1="220" x2="720" y2="470" stroke="#2d3436" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="680" y1="285" x2="700" y2="285" stroke="#2d3436" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="700" y1="285" x2="700" y2="470" stroke="#2d3436" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="410" y1="480" x2="410" y2="470" stroke="#2d3436" stroke-width="1.5"/>
+
+  <!-- ── BLE / WiFi Antenna (top of ESP32) ── -->
+  <line x1="410" y1="160" x2="410" y2="110" stroke="#00e5ff" stroke-width="1.5"/>
+  <polygon points="395,110 410,80 425,110" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+  <text x="410" y="72" text-anchor="middle" fill="#00e5ff" font-size="10" font-weight="bold">BLE / WiFi</text>
+  <!-- Signal arcs -->
+  <path d="M 435,95 Q 450,85 435,75" fill="none" stroke="#00e5ff" stroke-width="1" opacity="0.6"/>
+  <path d="M 445,100 Q 465,85 445,70" fill="none" stroke="#00e5ff" stroke-width="1" opacity="0.4"/>
+
+  <!-- Legend -->
+  <rect x="600" y="30" width="200" height="110" rx="6" fill="#fff" stroke="#dfe6e9" stroke-width="1"/>
+  <text x="700" y="50" text-anchor="middle" fill="#2d3436" font-weight="bold" font-size="11">LEGEND</text>
+  <line x1="615" y1="65" x2="645" y2="65" stroke="#e17055" stroke-width="2"/>
+  <text x="655" y="69" fill="#636e72" font-size="9">Analog Signal</text>
+  <line x1="615" y1="82" x2="645" y2="82" stroke="#0984e3" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="655" y="86" fill="#636e72" font-size="9">I2C Bus (SDA)</text>
+  <line x1="615" y1="99" x2="645" y2="99" stroke="#6c5ce7" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="655" y="103" fill="#636e72" font-size="9">I2C Bus (SCL)</text>
+  <line x1="615" y1="116" x2="645" y2="116" stroke="#2d3436" stroke-width="2"/>
+  <text x="655" y="120" fill="#636e72" font-size="9">Digital / Power</text>
+</svg>
+<div class="caption">Figure 1: KneeSync Circuit Diagram -- ESP32 microcontroller connected to the Flex Sensor (via 10k Ohm voltage divider on GPIO 34), MLX90614 and MAX30102 on the shared I2C bus (SDA/SCL), three LED indicators (Red on GPIO 18, Green on GPIO 19, Blue on GPIO 21), Vibration Motor on GPIO 5, and Li-ion battery power supply. BLE/WiFi antenna provides wireless data transmission to the dashboard.</div>
+</div>
+
+<h3>4.2 Pin Connection Table</h3>
+<p>
+The following table details the complete wiring connections between the ESP32 and all peripheral components, as derived from the firmware source code and the Wokwi diagram configuration.
+</p>
+
+<table class="circuit-table">
+  <thead>
+    <tr>
+      <th>ESP32 Pin</th>
+      <th>Direction</th>
+      <th>Connected Component</th>
+      <th>Connection Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GPIO 34</td>
+      <td>Input (Analog)</td>
+      <td>Flex Sensor / Potentiometer</td>
+      <td>Analog voltage input (0-3.3V). Wiper of potentiometer connected to GPIO 34; VCC to 3V3; GND to GND.</td>
+    </tr>
+    <tr>
+      <td>GPIO 18</td>
+      <td>Output (PWM)</td>
+      <td>Red LED (via 220-Ohm resistor)</td>
+      <td>Red channel of RGB feedback LED. PWM-controlled for brightness.</td>
+    </tr>
+    <tr>
+      <td>GPIO 19</td>
+      <td>Output (PWM)</td>
+      <td>Green LED (via 220-Ohm resistor)</td>
+      <td>Green channel of RGB feedback LED. PWM-controlled for brightness.</td>
+    </tr>
+    <tr>
+      <td>GPIO 4 (Sim) / GPIO 21 (Real)</td>
+      <td>Output (PWM)</td>
+      <td>Blue LED (via 220-Ohm resistor)</td>
+      <td>Blue channel of RGB feedback LED. Pin 21 used on real hardware; pin 4 on simulation to avoid I2C SDA conflict.</td>
+    </tr>
+    <tr>
+      <td>GPIO 5</td>
+      <td>Output (Digital)</td>
+      <td>Vibration Motor / Yellow LED</td>
+      <td>Digital HIGH/LOW drives the vibration motor (real hardware) or yellow indicator LED (simulation).</td>
+    </tr>
+    <tr>
+      <td>GPIO 21 (SDA)</td>
+      <td>Bidirectional (I2C)</td>
+      <td>MLX90614 + MAX30102</td>
+      <td>I2C data line shared by both sensors. Real hardware only. Internal pull-up enabled.</td>
+    </tr>
+    <tr>
+      <td>GPIO 22 (SCL)</td>
+      <td>Bidirectional (I2C)</td>
+      <td>MLX90614 + MAX30102</td>
+      <td>I2C clock line shared by both sensors. Real hardware only. Connected via Wire.begin(21, 22).</td>
+    </tr>
+    <tr>
+      <td>3V3</td>
+      <td>Power</td>
+      <td>Potentiometer VCC, MLX90614 VCC, MAX30102 VCC</td>
+      <td>3.3V power supply rail for all sensors.</td>
+    </tr>
+    <tr>
+      <td>GND</td>
+      <td>Power</td>
+      <td>All components (common ground)</td>
+      <td>Common ground reference for potentiometer, all LEDs (cathode), motor, MLX90614, MAX30102.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>4.3 Hardware Actuator Module (Separate ESP32)</h3>
+<p>
+A secondary ESP32 module functions as a dedicated actuator controller for demonstration purposes. It receives commands over USB serial from a Python bridge script running on the host computer.
+</p>
+<table class="circuit-table">
+  <thead>
+    <tr><th>ESP32 Pin</th><th>Component</th><th>Function</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>GPIO 4</td><td>LED</td><td>Over-extension warning indicator (controlled by L0/L1 serial commands)</td></tr>
+    <tr><td>GPIO 5</td><td>Buzzer</td><td>ML danger alert buzzer (controlled by B0/B1/B3 serial commands)</td></tr>
+  </tbody>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 5. MODULES AND FUNCTIONALITY                                          -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 class="section-break">5. Explanation of Modules and Functionality</h2>
+
+<h3>5.1 Sensor Module</h3>
+<p>
+The sensor module is responsible for acquiring raw physiological data from the three embedded sensors.
+</p>
+<p>
+<strong>Flex Sensor (Knee Angle):</strong> A resistive flex sensor attached along the lateral side of the knee sleeve changes resistance proportionally to the bend angle. The ESP32's 12-bit ADC (GPIO 34) reads the resulting voltage. The raw ADC value is mapped to a 0-135 degree range using calibration anchors captured during the session setup. To mitigate sensor noise, an 8-sample moving average filter is applied. The mapping formula is:
+</p>
+<p style="text-align:center; font-style:italic;">
+angle = (ADC_raw - STRAIGHT_VAL) x (135.0 / (BENT_VAL - STRAIGHT_VAL))
+</p>
+<p>
+<strong>MLX90614 IR Temperature Sensor:</strong> This non-contact infrared thermometer communicates over the I2C bus and reads the surface temperature of the knee joint. The object temperature reading is used for swelling detection by comparing against the baseline temperature captured during calibration.
+</p>
+<p>
+<strong>MAX30102 PPG Heart Rate Sensor:</strong> This optical sensor uses red and infrared LEDs with a photodetector to measure blood volume changes via photoplethysmography. Beat detection is performed on the IR signal, with a rolling 4-sample average applied to the inter-beat intervals to compute a stable BPM reading.
+</p>
+
+<h3>5.2 Calibration Module</h3>
+<p>
+Calibration is performed at the start of every session to account for variations in sensor placement, sleeve fit, and individual anatomy. The process consists of two phases:
+</p>
+<ol>
+  <li><strong>Phase 1 -- Straight Leg (Blue LED):</strong> The patient holds their leg fully straight for 3 seconds. The system samples the flex sensor 100 times and averages the ADC readings to establish the STRAIGHT_VAL anchor (corresponding to 0 degrees).</li>
+  <li><strong>Phase 2 -- Bent Leg (Orange LED):</strong> The patient bends their knee to maximum comfortable flexion for 3 seconds. The system again samples 100 readings to establish the BENT_VAL anchor (corresponding to 135 degrees).</li>
+</ol>
+<p>
+Additionally, the resting knee temperature is recorded as the baseline for swelling detection. In the simulation environment, fast calibration is available where STRAIGHT_VAL is set to 0 and BENT_VAL to 4095 (the full ADC range).
+</p>
+
+<h3>5.3 Rep Counting State Machine</h3>
+<p>
+The repetition counting logic uses a four-phase finite state machine to ensure that only complete, full-cycle knee movements are registered as valid repetitions:
+</p>
+<ol>
+  <li><strong>EXTENDED (resting):</strong> The knee is fully straight (angle below 15 degrees). Transitions to FLEXING when angle exceeds 20 degrees.</li>
+  <li><strong>FLEXING (bending):</strong> The knee is actively bending toward the target. Transitions to FLEXED when angle reaches the target zone (TARGET_ANGLE minus HOLD_TOLERANCE).</li>
+  <li><strong>FLEXED (at target):</strong> The knee has reached the target zone. Transitions to EXTENDING when the angle drops below TARGET_ANGLE minus 10 degrees.</li>
+  <li><strong>EXTENDING (returning):</strong> The knee is returning to straight. When the angle drops below 15 degrees, the rep is counted, the state returns to EXTENDED, and a new cycle begins.</li>
+</ol>
+<p>
+After every 10 repetitions (configurable via REPS_PER_SET), a set is recorded, and the system provides a celebration feedback sequence (3 buzzes and cyan LED flash).
+</p>
+
+<h3>5.4 Feedback Module (LED and Vibration Motor)</h3>
+<p>
+The feedback module delivers real-time guidance to the patient without requiring them to look at a screen:
+</p>
+<ul>
+  <li><strong>Blue LED:</strong> The knee is still bending toward the target angle. Continue extending.</li>
+  <li><strong>Green LED + 1 Vibration Buzz (250 ms):</strong> The knee is within the target zone (TARGET_ANGLE plus or minus 5 degrees). Hold this position.</li>
+  <li><strong>Red LED + 2 Vibration Buzzes (100 ms each):</strong> The knee has exceeded the danger threshold (TARGET_ANGLE plus 10 degrees). Reduce flexion immediately to prevent injury.</li>
+  <li><strong>Cyan LED Flash + 3 Vibration Buzzes (150 ms each):</strong> A set of 10 repetitions has been completed successfully.</li>
+</ul>
+
+<h3>5.5 Communication Module (BLE, WiFi, Serial)</h3>
+<p>
+KneeSync supports three communication pathways to accommodate different deployment scenarios:
+</p>
+<p>
+<strong>Bluetooth Low Energy (BLE):</strong> The real hardware firmware creates a BLE GATT service with a single characteristic that transmits a CSV-formatted payload every 10 milliseconds: <code>angle,reps,sets,maxAngle,tempC,bpm</code>. The web dashboard connects via the Web Bluetooth API.
+</p>
+<p>
+<strong>WiFi HTTP POST:</strong> The simulation firmware sends JSON payloads to the Flask server's <code>/ingest</code> endpoint over WiFi at one-second intervals. The payload format is: <code>{"angle": 90.0, "reps": 5, "sets": 0, "temp": 36.8, "bpm": 74, "state": "FLEXED"}</code>.
+</p>
+<p>
+<strong>USB Serial Bridge:</strong> For the hardware actuator module, a Python serial bridge script (<code>serial_bridge.py</code>) reads temperature data from the ESP32 over USB at 115200 baud, forwards it to the server, and relays ML classification severity back to the ESP32 to drive the LED and buzzer.
+</p>
+
+<h3>5.6 Flask Backend Server</h3>
+<p>
+The backend server (<code>server.py</code>) is a Python Flask application that serves as the central hub for data aggregation, ML classification, and real-time broadcasting. It exposes the following REST endpoints:
+</p>
+<table class="component-table">
+  <thead>
+    <tr><th>Endpoint</th><th>Method</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>/ingest</code></td><td>POST</td><td>Receives full sensor payload from ESP32 WiFi simulation or Python simulator. Triggers ML classification and SSE broadcast.</td></tr>
+    <tr><td><code>/ingest_hw</code></td><td>POST</td><td>Receives temperature-only payload from the real hardware serial bridge. Merges with existing state for ML classification.</td></tr>
+    <tr><td><code>/demo</code></td><td>POST</td><td>Receives custom temperature and BPM values from the dashboard demo panel. Runs ML classification and stores actuator commands.</td></tr>
+    <tr><td><code>/stream</code></td><td>GET</td><td>Server-Sent Events (SSE) endpoint. Pushes real-time updates to all connected browser clients via a thread-safe queue system (64-slot buffer).</td></tr>
+    <tr><td><code>/latest</code></td><td>GET</td><td>Returns the most recent sensor state as JSON. Serves as a polling fallback for clients that cannot use SSE.</td></tr>
+    <tr><td><code>/actuator</code></td><td>GET</td><td>Returns pending actuator commands (LED on/off, buzzer severity) for the fake monitor to poll and relay to hardware.</td></tr>
+  </tbody>
+</table>
+
+<h3>5.7 Machine Learning Classification Engine</h3>
+<p>
+The ML engine classifies the patient's physiological state using a Random Forest classifier. The model is trained at server startup on synthetically generated data (600 samples per class, 3600 total) using the following pipeline:
+</p>
+<p>
+<strong>Feature Engineering:</strong> Six features are derived from the raw BPM and temperature inputs:
+</p>
+<ol>
+  <li><code>bpm</code> -- Raw heart rate in beats per minute</li>
+  <li><code>temp</code> -- Raw joint surface temperature in degrees Celsius</li>
+  <li><code>temp_delta</code> -- Deviation from the 36.5 degrees Celsius baseline</li>
+  <li><code>hr_excess</code> -- Amount by which BPM exceeds 85 (clamped to zero if below)</li>
+  <li><code>hr_deficit</code> -- Amount by which BPM falls below 60 (clamped to zero if above)</li>
+  <li><code>temp_excess</code> -- Amount by which temperature exceeds 37.2 degrees Celsius (clamped to zero if below)</li>
+</ol>
+<p>
+<strong>Model:</strong> Random Forest with 200 estimators and a maximum tree depth of 8, trained with StandardScaler normalisation.
+</p>
+<p>
+<strong>Output Classes:</strong> The model outputs one of six clinical categories, each with an associated severity level, colour code, descriptive message, and recommended action:
+</p>
+<table class="component-table">
+  <thead>
+    <tr><th>Class</th><th>Label</th><th>Severity</th><th>Condition</th><th>Recommended Action</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0</td><td>All Clear</td><td>0 (Green)</td><td>BPM 55-85, Temp 35.8-37.1</td><td>Continue current exercise programme.</td></tr>
+    <tr><td>1</td><td>Mild Exertion</td><td>1 (Blue)</td><td>BPM 85-115, Temp 36.2-37.3</td><td>Monitor closely. Acceptable during exercise phase.</td></tr>
+    <tr><td>2</td><td>Over-Exertion</td><td>2 (Orange)</td><td>BPM 115-175, Normal Temp</td><td>Reduce exercise intensity. Take a 2-minute rest.</td></tr>
+    <tr><td>3</td><td>Joint Inflammation</td><td>2 (Orange)</td><td>Normal HR, Temp 37.3-39.5</td><td>Apply ice, elevate limb. Inform physiotherapist.</td></tr>
+    <tr><td>4</td><td>Combined Stress</td><td>3 (Red)</td><td>High HR + High Temp</td><td>STOP exercise immediately. Rest and hydrate.</td></tr>
+    <tr><td>5</td><td>Circulation Alert</td><td>3 (Red)</td><td>Low HR + Low Temp</td><td>Check responsiveness. Warm limb. Contact medical staff.</td></tr>
+  </tbody>
+</table>
+
+<h3>5.8 Web Dashboard</h3>
+<p>
+The web dashboard (<code>iot.html</code>) is a single-page application served by the Flask backend. It features a dark-themed, clinical-grade interface with six primary sections accessible via a top navigation bar:
+</p>
+<ol>
+  <li><strong>Live Monitor:</strong> Displays real-time knee flexion angle via an animated gauge (0-135 degrees), a live time-series chart (last 60 seconds), target zone progress bar, rep and set counters with progress dots, session statistics (duration, max angle, accuracy score, device state), temperature swelling monitor with trend chart, heart rate stress monitor with zone indicator and trend chart, and the ML clinical assessment with severity bar and confidence score.</li>
+  <li><strong>Session History:</strong> Shows rehabilitation progress over the past 14 days with max angle per session (line chart), reps completed per session (bar chart), and a session log with date, reps, sets, and maximum angle achieved.</li>
+  <li><strong>Doctor Panel:</strong> Multi-patient review panel showing 3 active patients with their current ROM, target ROM, compliance progress, and status tags (On Track, Behind Target, Excellent). Includes an alerts section flagging patients requiring attention (missed sessions, over-extensions, swelling, elevated heart rate).</li>
+  <li><strong>Calibration:</strong> Step-by-step guided calibration interface with target flexion angle input and three sequential steps (straighten leg, bend to max, calibration complete).</li>
+  <li><strong>How It Works:</strong> Interactive animated demonstration showing a seated patient with the smart sleeve, three sensor cards with live values, BLE transmission indicator, live data stream, and mini charts. Key performance metrics displayed: 100 ms sampling rate, plus/minus 0.5 degree accuracy, BLE 5.0 wireless.</li>
+  <li><strong>Demo Control:</strong> Testing panel that allows sending custom temperature and BPM values to the ML model. Includes preset quick-select buttons for all six ML scenarios and displays the classification result with confidence score, recommended action, and hardware actuator response (LED and buzzer state).</li>
+</ol>
+
+<h3>5.9 Simulation Layer</h3>
+<p>
+A complete simulation environment was developed to enable testing and demonstration without physical hardware:
+</p>
+<ul>
+  <li><strong>Wokwi Simulation (<code>KneeSync_sim.ino</code>):</strong> Runs on the Wokwi ESP32 simulator. Replaces the flex sensor with a potentiometer, the MLX90614 with a mathematical temperature model (sine wave with exercise-induced warming), and the MAX30102 with a jittered beat interval model. Communicates with the Flask server over WiFi instead of BLE.</li>
+  <li><strong>Python Simulator (<code>simulator.py</code>):</strong> A standalone Python script that generates the same sensor patterns as the Wokwi firmware and posts them to the Flask server at one-second intervals. The angle follows <code>55 + 55*sin(t) + 8*sin(3t)</code> to produce realistic knee flexion sweeps.</li>
+</ul>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 6. SCREENSHOTS OF IMPLEMENTATION                                      -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 class="section-break">6. Screenshots of Implementation</h2>
+
+<div class="figure">
+  <img src="WhatsApp Image 2026-04-10 at 9.46.07 PM.jpeg" alt="Wokwi Simulator Circuit"/>
+  <div class="caption">Figure 1: Wokwi Simulator Circuit. The ESP32 DevKit V1 is connected to a potentiometer (simulating the flex sensor on GPIO 34), three LEDs (Red on GPIO 18, Green on GPIO 19, Blue on GPIO 4) representing the RGB status LED, and a Yellow LED (GPIO 5) representing the vibration motor. All LEDs are connected through 220-Ohm current-limiting resistors to a common ground rail.</div>
+</div>
+
+<div class="figure">
+  <img src="WhatsApp Image 2026-04-10 at 9.46.39 PM.jpeg" alt="Terminal Output"/>
+  <div class="caption">Figure 2: Terminal Output -- Real-Time Sensor Data Stream. The serial output shows timestamped readings including temperature (approximately 25 degrees Celsius room temperature), angle (106.5 degrees), BPM (68), and ML classification result (All Clear). The LED status indicator is shown on the right column.</div>
+</div>
+
+<div class="figure">
+  <img src="WhatsApp Image 2026-04-10 at 9.47.25 PM.jpeg" alt="Live Monitor Dashboard - Top"/>
+  <div class="caption">Figure 3: Live Monitor Dashboard (Upper Section). The angular gauge displays the current knee flexion angle of 107 degrees with an "Over Extended" warning. The real-time angle chart shows the last 60 seconds of data. Session statistics on the right show the session duration, maximum angle reached (107 degrees), target angle (90 degrees), accuracy score, current state (EXTENDING), and device signal strength. The rep and set counters show 4 reps completed in the current set. Below the animated patient figure, the temperature monitor shows 24.9 degrees Celsius (room temperature in simulation) and the heart rate monitor displays 68 BPM in the Resting zone.</div>
+</div>
+
+<div class="figure">
+  <img src="WhatsApp Image 2026-04-10 at 9.47.38 PM.jpeg" alt="Live Monitor Dashboard - Bottom"/>
+  <div class="caption">Figure 4: Live Monitor Dashboard (Lower Section). The ML Clinical Assessment panel displays "All Clear" with 84% confidence, indicating that vitals are within normal range. The classification categories are shown as pills at the bottom: All Clear (active), Mild Exertion, Over-Exertion, Joint Inflammation, Combined Stress, and Circulation Alert. Temperature trend and heart rate trend mini-charts are visible.</div>
+</div>
+
+<div class="figure">
+  <img src="WhatsApp Image 2026-04-10 at 9.47.57 PM.jpeg" alt="Session History"/>
+  <div class="caption">Figure 5: Session History. The top section shows the ML Clinical Assessment banner. Below, two charts display rehabilitation progress over the past 14 days: the Max Angle Per Session line chart shows a steady upward trend from approximately 30 degrees to 87 degrees (approaching the 90-degree target shown as a dashed line), and the Reps Completed Per Session bar chart shows increasing exercise volume from 5 reps to over 30 reps per session. The Session Log at the bottom lists individual sessions with date, rep count, set count, and maximum angle achieved.</div>
+</div>
+
+<div class="figure">
+  <img src="WhatsApp Image 2026-04-10 at 9.48.10 PM.jpeg" alt="Doctor Panel"/>
+  <div class="caption">Figure 6: Doctor Panel -- Multi-Patient Remote Monitoring. Three patient cards are displayed: Arjun Mehta (ACL Reconstruction, Week 6, Current ROM 87 degrees, Target 90 degrees, On Track, 28 reps today), Priya Sharma (Total Knee Replacement, Week 3, Current ROM 54 degrees, Target 70 degrees, Behind Target, 12 reps today), and Rohan Das (ACL Reconstruction, Week 10, Current ROM 118 degrees, Target 120 degrees, Excellent, 40 reps today). The Alerts Requiring Attention section lists four flagged issues with Follow Up, Review ROM, Check Swelling, and Review Intensity action buttons.</div>
+</div>
+
+<div class="figure">
+  <img src="WhatsApp Image 2026-04-10 at 9.48.45 PM.jpeg" alt="Calibration Interface"/>
+  <div class="caption">Figure 7: Calibration Interface. The three-step calibration process is displayed: Step 01 (Fully Straighten Leg, currently active with highlighted border), Step 02 (Bend to Maximum Comfortable Angle), and Step 03 (Calibration Complete). The target flexion angle is set to 90 degrees via an input field at the top. The "Begin Calibration" button initiates the process.</div>
+</div>
+
+<div class="figure">
+  <img src="WhatsApp Image 2026-04-10 at 9.49.03 PM.jpeg" alt="How It Works"/>
+  <div class="caption">Figure 8: How It Works -- Smart Sleeve Interactive Animation. The left panel shows three sensor cards with live-updating values: Flex Sensor (43 degrees), Temperature Sensor (36.7 degrees Celsius), and Heart Rate Monitor (83 BPM). The centre features an animated SVG of a seated patient wearing the KneeSync sleeve with sensor badges (F for Flex, T for Temperature, Heart for HR) and wireless signal rings emanating from the MCU. The right panel shows the BLE transmission status, live data stream values, and a knee angle live trace chart. Performance metrics at the bottom indicate 100 ms sampling rate, plus/minus 0.5 degree accuracy, and BLE 5.0 wireless with 8-hour battery life.</div>
+</div>
+
+<div class="figure">
+  <img src="WhatsApp Image 2026-04-10 at 9.49.22 PM.jpeg" alt="Demo Control Panel"/>
+  <div class="caption">Figure 9: Demo Control Panel -- ML Scenario Testing. The panel allows sending custom temperature (default 36.5 degrees Celsius) and heart rate (default 72 BPM) values through the ML model. Quick-select preset buttons are available for Room (25 degrees), Normal (36.5 degrees), Hot (38.5 degrees), Cold (34 degrees) temperatures, and Low (45), Normal (72), High (130), and Danger (160) BPM values. The "Classify and Trigger Hardware" button sends the values to the server. Below, six Quick Scenario buttons provide one-click testing of all ML classification categories: Normal, Mild Exertion, Over-Exertion, Inflammation, Combined Stress, and Circulation Alert.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 7. VIDEO DEMONSTRATION LINK                                           -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 class="section-break">7. Video Demonstration Link</h2>
+<p>
+A video demonstration of the complete KneeSync system, including the Wokwi simulation, Flask server, web dashboard, real-time data flow, ML classification, and hardware actuator response, is available at the following link:
+</p>
+<p style="text-align:center; font-size:14pt;">
+  <a href="https://drive.google.com/file/d/15VnvpnVgL2Wo3m-1WgXCK0xm-wmO6zAI/view?usp=drive_link" target="_blank">https://drive.google.com/file/d/15VnvpnVgL2Wo3m-1WgXCK0xm-wmO6zAI/view</a>
+</p>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- 8. IMPLEMENTATION CODE                                                -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 class="section-break code-section">8. Implementation Code</h2>
+<p>
+The following subsections present the complete source code for all modules of the KneeSync system.
+</p>
+
+<!-- 8.1 Main ESP32 Firmware -->
+<h3>8.1 Main ESP32 Firmware (Real Hardware) -- knee_sleeve.ino</h3>
+<p>
+This firmware runs on the ESP32 with real sensors (MLX90614, MAX30102, flex sensor) and communicates via BLE.
+</p>
+<div class="code-file-header">knee_sleeve (3).ino</div>
+<pre>/*
+  KneeSync -- Smart Rehabilitation Knee Sleeve
+  Sensors: Flex Sensor (angle) + MLX90614 (temp) + MAX30102 (heart rate)
+  Output:  RGB LED + Vibration Motor + BLE to browser dashboard
+*/
+
+#include &lt;BLEDevice.h&gt;
+#include &lt;BLEServer.h&gt;
+#include &lt;BLEUtils.h&gt;
+#include &lt;BLE2902.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;Adafruit_MLX90614.h&gt;
+#include "MAX30105.h"
+#include "heartRate.h"
+
+#define FLEX_PIN    34
+#define MOTOR_PIN    5
+#define LED_R       18
+#define LED_G       19
+#define LED_B       21
+
+#define SERVICE_UUID        "12345678-1234-1234-1234-123456789abc"
+#define CHARACTERISTIC_UUID "abcd1234-ab12-ab12-ab12-abcdef123456"
+
+BLECharacteristic *pCharacteristic;
+bool deviceConnected = false;
+
+Adafruit_MLX90614 mlx = Adafruit_MLX90614();
+MAX30105 particleSensor;
+
+int   STRAIGHT_VAL = 1800;
+int   BENT_VAL     = 3200;
+float tempBaseline = 0.0;
+
+float TARGET_ANGLE     = 90.0;
+float HOLD_TOLERANCE   =  5.0;
+float DANGER_THRESHOLD = 10.0;
+int   REPS_PER_SET     = 10;
+
+int   repCount  = 0;
+int   setCount  = 0;
+int   repsInSet = 0;
+float maxAngle  = 0.0;
+
+typedef enum { EXTENDED, FLEXING, FLEXED, EXTENDING } KneeState;
+KneeState state = EXTENDED;
+
+#define SMOOTH_SIZE 8
+float smoothBuf[SMOOTH_SIZE] = {0};
+int   smoothIdx = 0;
+
+bool wasAtTarget     = false;
+bool wasOverExtended = false;
+
+const byte RATE_SIZE = 4;
+byte  rates[RATE_SIZE];
+byte  rateSpot       = 0;
+long  lastBeat       = 0;
+float beatsPerMinute = 0;
+int   beatAvg        = 0;
+
+unsigned long lastBioRead = 0;
+#define BIO_INTERVAL 1000
+
+float currentTempC = 0.0;
+float tempDelta    = 0.0;
+
+class ServerCallbacks : public BLEServerCallbacks {
+  void onConnect(BLEServer* s)    { deviceConnected = true; }
+  void onDisconnect(BLEServer* s) {
+    deviceConnected = false;
+    BLEDevice::getAdvertising()-&gt;start();
+  }
+};
+
+void setLED(int r, int g, int b) {
+  analogWrite(LED_R, r);
+  analogWrite(LED_G, g);
+  analogWrite(LED_B, b);
+}
+
+void buzz(int times, int durationMs) {
+  for (int i = 0; i &lt; times; i++) {
+    digitalWrite(MOTOR_PIN, HIGH);
+    delay(durationMs);
+    digitalWrite(MOTOR_PIN, LOW);
+    if (i &lt; times - 1) delay(100);
+  }
+}
+
+void celebrateLED() {
+  for (int i = 0; i &lt; 3; i++) {
+    setLED(0, 255, 100); delay(150);
+    setLED(0, 0, 0);     delay(100);
+  }
+}
+
+void startupBlink() {
+  setLED(255, 0, 0); delay(200);
+  setLED(0, 255, 0); delay(200);
+  setLED(0, 0, 255); delay(200);
+  setLED(0, 0, 0);   delay(100);
+}
+
+float mapFloat(float x, float in_min, float in_max, float out_min, float out_max) {
+  if (in_max == in_min) return out_min;
+  return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+}
+
+const char* stateStr() {
+  switch(state) {
+    case EXTENDED:  return "EXTENDED";
+    case FLEXING:   return "FLEXING";
+    case FLEXED:    return "FLEXED";
+    case EXTENDING: return "EXTENDING";
+    default:        return "UNKNOWN";
+  }
+}
+
+// 1. CALIBRATION
+void calibrate() {
+  setLED(0, 0, 255);
+  delay(3000);
+  long sum = 0;
+  for (int i = 0; i &lt; 100; i++) { sum += analogRead(FLEX_PIN); delay(5); }
+  STRAIGHT_VAL = sum / 100;
+  buzz(1, 150);
+
+  setLED(255, 165, 0);
+  delay(3000);
+  sum = 0;
+  for (int i = 0; i &lt; 100; i++) { sum += analogRead(FLEX_PIN); delay(5); }
+  BENT_VAL = sum / 100;
+  buzz(2, 150);
+
+  float tempSum = 0;
+  for (int i = 0; i &lt; 10; i++) { tempSum += mlx.readObjectTempC(); delay(100); }
+  tempBaseline = tempSum / 10.0;
+
+  setLED(0, 255, 0); delay(500);
+  setLED(0, 0, 0);
+}
+
+void setupBLE() {
+  BLEDevice::init("KneeSync");
+  BLEServer *server = BLEDevice::createServer();
+  server-&gt;setCallbacks(new ServerCallbacks());
+  BLEService *service = server-&gt;createService(SERVICE_UUID);
+  pCharacteristic = service-&gt;createCharacteristic(
+    CHARACTERISTIC_UUID,
+    BLECharacteristic::PROPERTY_NOTIFY | BLECharacteristic::PROPERTY_READ
+  );
+  pCharacteristic-&gt;addDescriptor(new BLE2902());
+  service-&gt;start();
+  BLEAdvertising *adv = BLEDevice::getAdvertising();
+  adv-&gt;addServiceUUID(SERVICE_UUID);
+  adv-&gt;setScanResponse(true);
+  adv-&gt;start();
+}
+
+// 2. BLE TRANSMISSION
+void sendBLE(float angle, float tempC, int bpm) {
+  if (!deviceConnected) return;
+  char payload[64];
+  snprintf(payload, sizeof(payload), "%.1f,%d,%d,%.1f,%.1f,%d",
+           angle, repCount, setCount, maxAngle, tempC, bpm);
+  pCharacteristic-&gt;setValue(payload);
+  pCharacteristic-&gt;notify();
+}
+
+// 3. FEEDBACK
+void giveFeedback(float angle) {
+  if (angle &gt; TARGET_ANGLE + DANGER_THRESHOLD) {
+    setLED(255, 0, 0);
+    if (!wasOverExtended) { buzz(2, 100); wasOverExtended = true; }
+    wasAtTarget = false;
+  } else if (abs(angle - TARGET_ANGLE) &lt;= HOLD_TOLERANCE) {
+    setLED(0, 255, 0);
+    if (!wasAtTarget) { buzz(1, 250); wasAtTarget = true; }
+    wasOverExtended = false;
+  } else {
+    setLED(0, 0, 255);
+    wasAtTarget = false;
+    wasOverExtended = false;
+  }
+}
+
+// 4. REP COUNTING -- STATE MACHINE
+void countReps(float angle) {
+  switch (state) {
+    case EXTENDED:
+      if (angle &gt; 20.0) state = FLEXING;
+      break;
+    case FLEXING:
+      if (angle &gt;= TARGET_ANGLE - HOLD_TOLERANCE) state = FLEXED;
+      break;
+    case FLEXED:
+      if (angle &lt; TARGET_ANGLE - 10.0) state = EXTENDING;
+      break;
+    case EXTENDING:
+      if (angle &lt; 15.0) {
+        state = EXTENDED;
+        repCount++;
+        repsInSet++;
+        if (repsInSet &gt;= REPS_PER_SET) {
+          setCount++;
+          repsInSet = 0;
+          buzz(3, 150);
+          celebrateLED();
+        }
+      }
+      break;
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(21, 22);
+  pinMode(MOTOR_PIN, OUTPUT);
+  pinMode(LED_R, OUTPUT);
+  pinMode(LED_G, OUTPUT);
+  pinMode(LED_B, OUTPUT);
+  digitalWrite(MOTOR_PIN, LOW);
+  startupBlink();
+  if (!mlx.begin()) Serial.println("MLX90614 not found");
+  if (!particleSensor.begin(Wire, I2C_SPEED_FAST)) {
+    Serial.println("MAX30102 not found");
+  } else {
+    particleSensor.setup();
+    particleSensor.setPulseAmplitudeRed(0x0A);
+    particleSensor.setPulseAmplitudeGreen(0);
+  }
+  calibrate();
+  setupBLE();
+  buzz(1, 300);
+}
+
+void loop() {
+  // 5. ANGLE CALCULATION
+  int raw = analogRead(FLEX_PIN);
+  float angle = mapFloat(raw, STRAIGHT_VAL, BENT_VAL, 0.0, 135.0);
+  angle = constrain(angle, 0.0, 150.0);
+
+  smoothBuf[smoothIdx % SMOOTH_SIZE] = angle;
+  smoothIdx++;
+  float smoothed = 0;
+  for (int i = 0; i &lt; SMOOTH_SIZE; i++) smoothed += smoothBuf[i];
+  smoothed /= SMOOTH_SIZE;
+
+  if (smoothed &gt; maxAngle) maxAngle = smoothed;
+
+  giveFeedback(smoothed);
+  countReps(smoothed);
+
+  long irValue = particleSensor.getIR();
+  if (checkForBeat(irValue)) {
+    long delta = millis() - lastBeat;
+    lastBeat = millis();
+    beatsPerMinute = 60000.0 / delta;
+    if (beatsPerMinute &lt; 255 &amp;&amp; beatsPerMinute &gt; 20) {
+      rates[rateSpot++] = (byte)beatsPerMinute;
+      rateSpot %= RATE_SIZE;
+      beatAvg = 0;
+      for (byte x = 0; x &lt; RATE_SIZE; x++) beatAvg += rates[x];
+      beatAvg /= RATE_SIZE;
+    }
+  }
+
+  if (millis() - lastBioRead &gt;= BIO_INTERVAL) {
+    lastBioRead = millis();
+    // 6. TEMPERATURE DELTA -- SWELLING DETECTION
+    currentTempC = mlx.readObjectTempC();
+    tempDelta    = currentTempC - tempBaseline;
+    if (tempDelta &gt; 1.5) buzz(1, 80);
+
+    Serial.printf("Angle:%5.1f | Reps:%2d | Sets:%d | Temp:%.1f (delta:%+.1f) | HR:%d bpm | %s\n",
+      smoothed, repCount, setCount, currentTempC, tempDelta, beatAvg, stateStr());
+  }
+
+  sendBLE(smoothed, currentTempC, beatAvg);
+  delay(10);
+}</pre>
+
+<!-- 8.2 Wokwi Simulation Firmware -->
+<h3>8.2 Wokwi Simulation Firmware -- KneeSync_sim.ino</h3>
+<p>
+This firmware runs in the Wokwi ESP32 simulator with software-simulated sensors and WiFi communication.
+</p>
+<div class="code-file-header">KneeSync_sim/KneeSync_sim.ino (key sections)</div>
+<pre>// PIN DEFINITIONS
+#define FLEX_PIN    34   // Potentiometer wiper (simulates flex sensor)
+#define MOTOR_PIN    5   // Yellow LED (simulates vibration motor)
+#define LED_R       18   // Red channel of status RGB LED
+#define LED_G       19   // Green channel of status RGB LED
+#define LED_B        4   // Blue channel (moved from 21 to free I2C SDA)
+
+const char* serverName = "http://172.17.212.236:5000/ingest";
+const char* WIFI_SSID = "Wokwi-GUEST";
+
+// SIMULATED SENSORS
+void updateSimulatedSensors() {
+  unsigned long now = millis();
+  // Heart Rate: ~70 BPM baseline with jitter
+  if (now - lastSimBeat &gt;= beatInterval) {
+    lastSimBeat = now;
+    long jitter  = random(-40, 40);
+    beatInterval = (unsigned long)constrain(857L + jitter, 500L, 1200L);
+    beatsPerMinute = (int)(60000UL / beatInterval);
+    beatAvg = (beatAvg * 3 + beatsPerMinute) / 4;
+  }
+  // Temperature: sine wave + exercise warming
+  float phase         = (float)(now % 30000) / 30000.0f * TWO_PI;
+  float exerciseDelta = min((float)repCount * 0.05f, 2.0f);
+  currentTempC        = tempBaseline + 0.3f * sinf(phase) + exerciseDelta;
+  tempDelta           = currentTempC - tempBaseline;
+}
+
+// FAST SIMULATION CALIBRATION
+void calibrate() {
+  if (FAST_SIM_CALIBRATION) {
+    STRAIGHT_VAL = 0;
+    BENT_VAL = 4095;
+    tempBaseline = 36.5;
+    return;
+  }
+  // Full calibration with Blue/Orange LED phases...
+}
+
+// WiFi POST to dashboard
+bool sendToDashboard(float angle, int reps, int sets, float tempC, int bpm, const char* stateName) {
+  String payload = String("{") +
+    "\"angle\":" + String(angle, 1) + "," +
+    "\"reps\":" + String(reps) + "," +
+    "\"sets\":" + String(sets) + "," +
+    "\"temp\":" + String(tempC, 1) + "," +
+    "\"bpm\":" + String(bpm) + "," +
+    "\"state\":\"" + String(stateName) + "\"" + "}";
+  // HTTP POST with HTTPS fallback logic...
+}</pre>
+
+<!-- 8.3 Hardware Actuator Module -->
+<h3>8.3 Hardware Actuator Module -- KneeSync_hardware.ino</h3>
+<div class="code-file-header">KneeSync_hardware/KneeSync_hardware.ino</div>
+<pre>/*
+  KneeSync -- Hardware Actuator Module (USB Serial)
+  LED      -&gt; GPIO 4   (bend over-extension warning)
+  Buzzer   -&gt; GPIO 5   (ML danger alert)
+
+  PROTOCOL (PC -&gt; ESP32 over USB serial @ 115200):
+  L0 -&gt; LED off       L1 -&gt; LED on
+  B0 -&gt; buzzer off    B1 -&gt; 1 short buzz
+  B3 -&gt; 3 rapid buzzes (danger)
+*/
+
+#define LED_PIN     4
+#define BUZZER_PIN  5
+
+void buzzLong(unsigned long durationMs) {
+  unsigned long start = millis();
+  while (millis() - start &lt; durationMs) {
+    digitalWrite(BUZZER_PIN, HIGH);
+    delay(30);
+    digitalWrite(BUZZER_PIN, LOW);
+    delay(15);
+  }
+  digitalWrite(BUZZER_PIN, LOW);
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(300);
+  pinMode(LED_PIN,    OUTPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(LED_PIN,    LOW);
+  digitalWrite(BUZZER_PIN, LOW);
+  // Startup blink
+  digitalWrite(LED_PIN, HIGH); delay(200);
+  digitalWrite(LED_PIN, LOW);  delay(200);
+  digitalWrite(LED_PIN, HIGH); delay(200);
+  digitalWrite(LED_PIN, LOW);
+  Serial.println("KNEESYNC_HW_READY");
+}
+
+void loop() {
+  while (Serial.available()) {
+    String cmd = Serial.readStringUntil('\n');
+    cmd.trim();
+    if (cmd == "L1")      { digitalWrite(LED_PIN, HIGH); Serial.println("LED:ON");  }
+    else if (cmd == "L0") { digitalWrite(LED_PIN, LOW);  Serial.println("LED:OFF"); }
+    else if (cmd == "B1") { buzzLong(3000);               Serial.println("BUZZ:1");  }
+    else if (cmd == "B3") { buzzLong(10000);              Serial.println("BUZZ:3");  }
+    else if (cmd == "B0") {                              Serial.println("BUZZ:0");  }
+  }
+  delay(10);
+}</pre>
+
+<!-- 8.4 Flask Backend Server -->
+<h3>8.4 Flask Backend Server -- server.py</h3>
+<div class="code-file-header">server.py</div>
+<pre>"""
+KneeSync Bridge Server
+Receives POST /ingest from the ESP32 Wokwi simulation and pushes
+the data to the dashboard via Server-Sent Events (SSE).
+"""
+
+import json, queue, threading, time, warnings
+import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.preprocessing import StandardScaler
+from flask import Flask, request, Response, send_from_directory, jsonify
+
+warnings.filterwarnings('ignore')
+
+# ML CLASS DEFINITIONS
+ML_CLASSES = {
+    0: {"code": "NORMAL",            "label": "All Clear",
+        "color": "green",  "hex": "#00ff9d",  "severity": 0,
+        "msg": "Vitals within normal range. Continue rehabilitation.",
+        "action": "Continue current exercise program."},
+    1: {"code": "MILD_EXERTION",     "label": "Mild Exertion",
+        "color": "blue",   "hex": "#00e5ff",  "severity": 1,
+        "msg": "Moderate cardiovascular activity.",
+        "action": "Monitor closely. Acceptable during exercise phase."},
+    2: {"code": "OVER_EXERTION",     "label": "Over-Exertion",
+        "color": "warn",   "hex": "#ff6b35",  "severity": 2,
+        "msg": "Heart rate exceeding safe rehabilitation threshold.",
+        "action": "Reduce exercise intensity. Take a 2-minute rest break."},
+    3: {"code": "INFLAMMATION",      "label": "Joint Inflammation",
+        "color": "warn",   "hex": "#ff6b35",  "severity": 2,
+        "msg": "Elevated surface temperature without exertion.",
+        "action": "Apply ice pack, elevate limb. Inform physiotherapist."},
+    4: {"code": "COMBINED_STRESS",   "label": "Combined Stress",
+        "color": "danger", "hex": "#ff2d55",  "severity": 3,
+        "msg": "Both heart rate and joint temperature critically elevated.",
+        "action": "STOP exercise immediately. Rest and hydrate."},
+    5: {"code": "CIRCULATION_ALERT", "label": "Circulation Alert",
+        "color": "danger", "hex": "#ff2d55",  "severity": 3,
+        "msg": "Abnormally low heart rate and surface temperature.",
+        "action": "Check patient responsiveness. Warm limb. Contact medical staff."},
+}
+
+def _build_features(bpm, temp):
+    temp_delta  = temp - 36.5
+    hr_excess   = max(0.0, bpm  - 85.0)
+    hr_deficit  = max(0.0, 60.0 - bpm)
+    temp_excess = max(0.0, temp - 37.2)
+    return [bpm, temp, temp_delta, hr_excess, hr_deficit, temp_excess]
+
+def _generate_training_data():
+    rng = np.random.default_rng(42)
+    n = 600
+    X, y = [], []
+    def add(bpm_r, temp_r, cls):
+        b = rng.uniform(*bpm_r,  n)
+        t = rng.uniform(*temp_r, n)
+        X.extend([_build_features(b[i], t[i]) for i in range(n)])
+        y.extend([cls] * n)
+    add((55,  85),  (35.8, 37.1), 0)   # NORMAL
+    add((85,  115), (36.2, 37.3), 1)   # MILD_EXERTION
+    add((115, 175), (35.5, 37.4), 2)   # OVER_EXERTION
+    add((55,  100), (37.3, 39.5), 3)   # INFLAMMATION
+    add((110, 175), (37.3, 39.5), 4)   # COMBINED_STRESS
+    add((30,  55),  (33.0, 36.3), 5)   # CIRCULATION_ALERT
+    return np.array(X), np.array(y)
+
+def _train_model():
+    X, y = _generate_training_data()
+    scaler = StandardScaler()
+    X_s = scaler.fit_transform(X)
+    clf = RandomForestClassifier(n_estimators=200, max_depth=8,
+                                 random_state=42, n_jobs=-1)
+    clf.fit(X_s, y)
+    return clf, scaler
+
+_clf, _scaler = _train_model()
+
+def classify(bpm, temp):
+    feat = np.array([_build_features(float(bpm), float(temp))])
+    feat_s = _scaler.transform(feat)
+    pred   = int(_clf.predict(feat_s)[0])
+    proba  = _clf.predict_proba(feat_s)[0]
+    info   = ML_CLASSES[pred]
+    return {
+        "class_id": pred, "code": info["code"], "label": info["label"],
+        "color": info["color"], "hex": info["hex"], "severity": info["severity"],
+        "msg": info["msg"], "action": info["action"],
+        "confidence": int(round(proba[pred] * 100)),
+    }
+
+app = Flask(__name__, static_folder=".")
+latest_data = {}
+data_lock = threading.Lock()
+sse_clients = []
+sse_lock = threading.Lock()
+
+def broadcast(data_str):
+    dead = []
+    with sse_lock:
+        for q in sse_clients:
+            try: q.put_nowait(data_str)
+            except queue.Full: dead.append(q)
+        for q in dead: sse_clients.remove(q)
+
+@app.route("/")
+def index():
+    return send_from_directory(".", "iot.html")
+
+@app.route("/ingest", methods=["POST"])
+def ingest():
+    payload = request.get_json(force=True)
+    with data_lock:
+        latest_data.update(payload)
+        latest_data["ts"] = time.time()
+        bpm  = latest_data.get("bpm")
+        temp = latest_data.get("temp")
+        if bpm is not None and temp is not None:
+            alert = classify(bpm, temp)
+            latest_data["ml_alert"] = alert
+            payload["ml_alert"] = alert
+    broadcast(json.dumps(payload))
+    return jsonify({"ok": True}), 200
+
+@app.route("/ingest_hw", methods=["POST"])
+def ingest_hw():
+    payload = request.get_json(force=True)
+    temp = payload.get("temp")
+    with data_lock:
+        latest_data["temp"] = float(temp)
+        latest_data["ts"] = time.time()
+        bpm = latest_data.get("bpm")
+        alert = None
+        if bpm is not None:
+            alert = classify(bpm, float(temp))
+            latest_data["ml_alert"] = alert
+        broadcast(json.dumps(latest_data))
+    return jsonify({"ok": True, "ml_alert": alert}), 200
+
+@app.route("/latest")
+def latest():
+    with data_lock: return jsonify(latest_data)
+
+@app.route("/stream")
+def stream():
+    q = queue.Queue(maxsize=64)
+    with sse_lock: sse_clients.append(q)
+    def generate():
+        try:
+            while True:
+                try:
+                    data = q.get(timeout=30)
+                    yield f"data: {data}\n\n"
+                except queue.Empty:
+                    yield ": keepalive\n\n"
+        except GeneratorExit:
+            with sse_lock:
+                if q in sse_clients: sse_clients.remove(q)
+    return Response(generate(), mimetype="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no",
+                 "Access-Control-Allow-Origin": "*"})
+
+actuator_state = {"led": False, "buzz": 0}
+actuator_lock = threading.Lock()
+
+@app.route("/demo", methods=["POST"])
+def demo():
+    payload = request.get_json(force=True)
+    temp, bpm = payload.get("temp"), payload.get("bpm")
+    alert = classify(float(bpm), float(temp))
+    with data_lock:
+        latest_data["temp"] = float(temp)
+        latest_data["bpm"]  = float(bpm)
+        latest_data["ml_alert"] = alert
+        latest_data["ts"] = time.time()
+        broadcast(json.dumps(latest_data))
+    with actuator_lock:
+        actuator_state["buzz"] = alert["severity"]
+    return jsonify({"ok": True, "ml_alert": alert}), 200
+
+@app.route("/actuator")
+def get_actuator():
+    with actuator_lock:
+        snap = dict(actuator_state)
+        actuator_state["buzz"] = 0
+        return jsonify(snap)
+
+@app.after_request
+def add_cors(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    return response
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, threaded=True)</pre>
+
+<!-- 8.5 Python Simulator -->
+<h3>8.5 Python Data Simulator -- simulator.py</h3>
+<div class="code-file-header">simulator.py</div>
+<pre>"""
+KneeSync Data Simulator
+Mimics the ESP32 Wokwi simulation by posting realistic sensor data
+to the bridge server at http://localhost:5000/ingest every second.
+"""
+
+import json, math, random, time, urllib.request
+
+ENDPOINT = "http://localhost:5000/ingest"
+TARGET_ANGLE = 90.0
+HOLD_TOLERANCE = 5.0
+REPS_PER_SET = 10
+
+EXTENDED, FLEXING, FLEXED, EXTENDING = range(4)
+STATE_NAMES = ["EXTENDED", "FLEXING", "FLEXED", "EXTENDING"]
+
+state = EXTENDED
+rep_count = 0
+set_count = 0
+reps_in_set = 0
+temp_baseline = 36.5
+t = 0.0
+
+def sim_angle(t):
+    raw = 55 + 55 * math.sin(t) + 8 * math.sin(t * 3)
+    return max(0.0, min(135.0, raw + random.uniform(-1, 1)))
+
+def sim_temp(t, reps):
+    phase = (t % 30.0) / 30.0 * 2 * math.pi
+    exercise_delta = min(reps * 0.05, 2.0)
+    return temp_baseline + 0.3 * math.sin(phase) + exercise_delta
+
+def sim_hr():
+    jitter = random.randint(-40, 40)
+    interval = max(500, min(1200, 857 + jitter))
+    return int(60000 / interval)
+
+def count_reps(angle):
+    global state, rep_count, set_count, reps_in_set
+    if state == EXTENDED and angle &gt; 20:
+        state = FLEXING
+    elif state == FLEXING and angle &gt;= TARGET_ANGLE - HOLD_TOLERANCE:
+        state = FLEXED
+    elif state == FLEXED and angle &lt; TARGET_ANGLE - 10:
+        state = EXTENDING
+    elif state == EXTENDING and angle &lt; 15:
+        state = EXTENDED
+        rep_count += 1
+        reps_in_set += 1
+        if reps_in_set &gt;= REPS_PER_SET:
+            set_count += 1
+            reps_in_set = 0
+
+def send(payload):
+    data = json.dumps(payload).encode()
+    req = urllib.request.Request(ENDPOINT, data=data,
+        headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=2) as resp:
+            return resp.status
+    except Exception as e:
+        print(f"  POST failed: {e}")
+        return None
+
+def main():
+    global t
+    while True:
+        t += 0.12
+        angle = sim_angle(t)
+        count_reps(angle)
+        temp = sim_temp(t, rep_count)
+        hr = sim_hr()
+        payload = {"angle": round(angle, 1), "reps": rep_count,
+                   "sets": set_count, "temp": round(temp, 1),
+                   "bpm": hr, "state": STATE_NAMES[state]}
+        code = send(payload)
+        print(f"Angle:{angle:5.1f} | Reps:{rep_count:2d} | Sets:{set_count} "
+              f"| Temp:{temp:.1f} | HR:{hr} bpm | {STATE_NAMES[state]} -&gt; HTTP {code}")
+        time.sleep(1)
+
+if __name__ == "__main__":
+    main()</pre>
+
+<!-- 8.6 Serial Bridge -->
+<h3>8.6 Serial Bridge -- serial_bridge.py</h3>
+<div class="code-file-header">serial_bridge.py</div>
+<pre>"""
+KneeSync Serial Bridge
+Reads temperature JSON from the ESP32 over USB serial,
+POSTs it to the Flask server's /ingest_hw endpoint,
+and sends the ML severity back to the ESP32.
+"""
+
+import sys, json, time, serial, requests
+
+BAUD = 115200
+SERVER = "http://localhost:5000/ingest_hw"
+PORT = sys.argv[1] if len(sys.argv) &gt; 1 else "/dev/ttyUSB0"
+
+def main():
+    print(f"[BRIDGE] Opening {PORT} @ {BAUD} baud...")
+    ser = serial.Serial(PORT, BAUD, timeout=2)
+    time.sleep(2)
+
+    while True:
+        raw = ser.readline()
+        if not raw: continue
+        line = raw.decode("utf-8", errors="ignore").strip()
+        if not line or not line.startswith("{"): continue
+
+        try:
+            data = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+
+        temp = data.get("temp")
+        if temp is None: continue
+
+        try:
+            resp = requests.post(SERVER, json={"temp": temp}, timeout=2)
+            body = resp.json()
+            alert = body.get("ml_alert")
+            if alert:
+                sev = alert.get("severity", 0)
+                label = alert.get("label", "?")
+                conf = alert.get("confidence", 0)
+                print(f"[BRIDGE] temp={temp:.1f} -&gt; {label} (sev {sev}, {conf}%)")
+                cmd = f"S{sev}\n"
+                ser.write(cmd.encode())
+        except requests.RequestException as e:
+            print(f"[BRIDGE] POST failed: {e}")
+
+if __name__ == "__main__":
+    main()</pre>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- APPENDIX                                                              -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 class="section-break">Appendix: Hardware Requirement Form</h2>
+<p>
+The Project Hardware Requirement Form, detailing procurement specifications, component sourcing, and cost estimates, is submitted as a separate document: <strong>comp1.pdf</strong>.
+</p>
+<p>
+This document accompanies the project deliverables in the <code>outputss/</code> directory.
+</p>
+
+</div><!-- end report-container -->
+</body>
+</html>
