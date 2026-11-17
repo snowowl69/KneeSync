@@ -1,0 +1,222 @@
+<svg width="1000" height="680" viewBox="0 0 1000 680" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0e1a"/>
+      <stop offset="100%" style="stop-color:#111827"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A56A0"/>
+      <stop offset="100%" style="stop-color:#2E75B6"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00695c"/>
+      <stop offset="100%" style="stop-color:#00897b"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1b5e20"/>
+      <stop offset="100%" style="stop-color:#2e7d32"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#00e5ff" opacity="0.8"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#00ff9d" opacity="0.8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="680" fill="url(#bgGrad)"/>
+  <!-- Grid lines -->
+  <g opacity="0.04" stroke="#00e5ff" stroke-width="1">
+    <line x1="0" y1="40" x2="1000" y2="40"/>
+    <line x1="0" y1="80" x2="1000" y2="80"/>
+    <line x1="0" y1="120" x2="1000" y2="120"/>
+    <line x1="0" y1="160" x2="1000" y2="160"/>
+    <line x1="0" y1="200" x2="1000" y2="200"/>
+    <line x1="0" y1="240" x2="1000" y2="240"/>
+    <line x1="0" y1="280" x2="1000" y2="280"/>
+    <line x1="0" y1="320" x2="1000" y2="320"/>
+    <line x1="0" y1="360" x2="1000" y2="360"/>
+    <line x1="0" y1="400" x2="1000" y2="400"/>
+    <line x1="0" y1="440" x2="1000" y2="440"/>
+    <line x1="0" y1="480" x2="1000" y2="480"/>
+    <line x1="0" y1="520" x2="1000" y2="520"/>
+    <line x1="0" y1="560" x2="1000" y2="560"/>
+    <line x1="0" y1="600" x2="1000" y2="600"/>
+    <line x1="0" y1="640" x2="1000" y2="640"/>
+    <line x1="40" y1="0" x2="40" y2="680"/>
+    <line x1="80" y1="0" x2="80" y2="680"/>
+    <line x1="120" y1="0" x2="120" y2="680"/>
+    <line x1="160" y1="0" x2="160" y2="680"/>
+    <line x1="200" y1="0" x2="200" y2="680"/>
+    <line x1="240" y1="0" x2="240" y2="680"/>
+    <line x1="280" y1="0" x2="280" y2="680"/>
+    <line x1="320" y1="0" x2="320" y2="680"/>
+    <line x1="360" y1="0" x2="360" y2="680"/>
+    <line x1="400" y1="0" x2="400" y2="680"/>
+    <line x1="440" y1="0" x2="440" y2="680"/>
+    <line x1="480" y1="0" x2="480" y2="680"/>
+    <line x1="520" y1="0" x2="520" y2="680"/>
+    <line x1="560" y1="0" x2="560" y2="680"/>
+    <line x1="600" y1="0" x2="600" y2="680"/>
+    <line x1="640" y1="0" x2="640" y2="680"/>
+    <line x1="680" y1="0" x2="680" y2="680"/>
+    <line x1="720" y1="0" x2="720" y2="680"/>
+    <line x1="760" y1="0" x2="760" y2="680"/>
+    <line x1="800" y1="0" x2="800" y2="680"/>
+    <line x1="840" y1="0" x2="840" y2="680"/>
+    <line x1="880" y1="0" x2="880" y2="680"/>
+    <line x1="920" y1="0" x2="920" y2="680"/>
+    <line x1="960" y1="0" x2="960" y2="680"/>
+  </g>
+
+  <!-- Title -->
+  <text x="500" y="36" text-anchor="middle" fill="#00e5ff" font-size="18" font-weight="bold" letter-spacing="4" filter="url(#glow)">KNEESYNC — SYSTEM ARCHITECTURE</text>
+  <line x1="100" y1="46" x2="900" y2="46" stroke="#00e5ff" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- ═══ LAYER 1: SENSORS (left) ═══ -->
+  <text x="30" y="90" fill="#4a6080" font-size="10" letter-spacing="2">HARDWARE LAYER</text>
+
+  <!-- Flex Sensor -->
+  <rect x="20" y="100" width="160" height="56" rx="8" fill="#1a2235" stroke="#1A56A0" stroke-width="1.5"/>
+  <rect x="20" y="100" width="160" height="8" rx="4" fill="url(#blueGrad)"/>
+  <text x="100" y="124" text-anchor="middle" fill="#e8f0fe" font-size="12" font-weight="bold">Flex Sensor</text>
+  <text x="100" y="140" text-anchor="middle" fill="#4a6080" font-size="10">Spectra Symbol 4.5"</text>
+  <text x="100" y="152" text-anchor="middle" fill="#00e5ff" font-size="9">Analog → GPIO34</text>
+
+  <!-- Temp Sensor -->
+  <rect x="20" y="180" width="160" height="56" rx="8" fill="#1a2235" stroke="#1A56A0" stroke-width="1.5"/>
+  <rect x="20" y="180" width="160" height="8" rx="4" fill="url(#blueGrad)"/>
+  <text x="100" y="204" text-anchor="middle" fill="#e8f0fe" font-size="12" font-weight="bold">Temp Sensor</text>
+  <text x="100" y="220" text-anchor="middle" fill="#4a6080" font-size="10">MLX90614 IR</text>
+  <text x="100" y="232" text-anchor="middle" fill="#00e5ff" font-size="9">I2C → 0x5A</text>
+
+  <!-- Pulse Sensor -->
+  <rect x="20" y="260" width="160" height="56" rx="8" fill="#1a2235" stroke="#1A56A0" stroke-width="1.5"/>
+  <rect x="20" y="260" width="160" height="8" rx="4" fill="url(#blueGrad)"/>
+  <text x="100" y="284" text-anchor="middle" fill="#e8f0fe" font-size="12" font-weight="bold">Pulse Sensor</text>
+  <text x="100" y="300" text-anchor="middle" fill="#4a6080" font-size="10">MAX30102 PPG</text>
+  <text x="100" y="312" text-anchor="middle" fill="#00e5ff" font-size="9">I2C → 0x57</text>
+
+  <!-- Arrows: sensors → ESP32 -->
+  <line x1="180" y1="128" x2="295" y2="220" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6" marker-end="url(#arrow)"/>
+  <line x1="180" y1="208" x2="295" y2="240" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6" marker-end="url(#arrow)"/>
+  <line x1="180" y1="288" x2="295" y2="260" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6" marker-end="url(#arrow)"/>
+
+  <!-- ═══ LAYER 2: ESP32 (center) ═══ -->
+  <rect x="295" y="140" width="220" height="220" rx="12" fill="#0f1929" stroke="#00e5ff" stroke-width="2"/>
+  <rect x="295" y="140" width="220" height="10" rx="6" fill="#00e5ff" opacity="0.8"/>
+  <text x="405" y="170" text-anchor="middle" fill="#00e5ff" font-size="14" font-weight="bold" letter-spacing="1" filter="url(#glow)">ESP32-WROOM-32</text>
+  <text x="405" y="186" text-anchor="middle" fill="#4a6080" font-size="10">FIRMWARE LAYER</text>
+
+  <!-- ESP32 internal blocks -->
+  <rect x="310" y="196" width="90" height="36" rx="5" fill="#1a2235" stroke="#1e2d45" stroke-width="1"/>
+  <text x="355" y="212" text-anchor="middle" fill="#e8f0fe" font-size="10" font-weight="bold">Angle Calc</text>
+  <text x="355" y="224" text-anchor="middle" fill="#4a6080" font-size="9">mapFloat() + avg</text>
+
+  <rect x="415" y="196" width="90" height="36" rx="5" fill="#1a2235" stroke="#1e2d45" stroke-width="1"/>
+  <text x="460" y="212" text-anchor="middle" fill="#e8f0fe" font-size="10" font-weight="bold">Rep Counter</text>
+  <text x="460" y="224" text-anchor="middle" fill="#4a6080" font-size="9">State Machine</text>
+
+  <rect x="310" y="244" width="90" height="36" rx="5" fill="#1a2235" stroke="#1e2d45" stroke-width="1"/>
+  <text x="355" y="260" text-anchor="middle" fill="#e8f0fe" font-size="10" font-weight="bold">Bio Monitor</text>
+  <text x="355" y="272" text-anchor="middle" fill="#4a6080" font-size="9">Temp + HR</text>
+
+  <rect x="415" y="244" width="90" height="36" rx="5" fill="#1a2235" stroke="#1e2d45" stroke-width="1"/>
+  <text x="460" y="260" text-anchor="middle" fill="#e8f0fe" font-size="10" font-weight="bold">Alert Engine</text>
+  <text x="460" y="272" text-anchor="middle" fill="#4a6080" font-size="9">Threshold logic</text>
+
+  <rect x="310" y="292" width="195" height="36" rx="5" fill="#00e5ff" opacity="0.1" stroke="#00e5ff" stroke-width="1"/>
+  <text x="407" y="308" text-anchor="middle" fill="#00e5ff" font-size="10" font-weight="bold">BLE GATT Server</text>
+  <text x="407" y="320" text-anchor="middle" fill="#4a6080" font-size="9">Notify: angle,reps,sets,temp,bpm @ 100Hz</text>
+
+  <!-- ═══ LAYER 3: ACTUATORS (right of ESP32) ═══ -->
+  <text x="560" y="90" fill="#4a6080" font-size="10" letter-spacing="2">FEEDBACK LAYER</text>
+
+  <!-- Vibration Motor -->
+  <rect x="560" y="100" width="160" height="56" rx="8" fill="#1a2235" stroke="#00ff9d" stroke-width="1.5"/>
+  <rect x="560" y="100" width="160" height="8" rx="4" fill="url(#greenGrad)"/>
+  <text x="640" y="124" text-anchor="middle" fill="#e8f0fe" font-size="12" font-weight="bold">Vibration Motor</text>
+  <text x="640" y="140" text-anchor="middle" fill="#4a6080" font-size="10">10mm ERM Coin</text>
+  <text x="640" y="152" text-anchor="middle" fill="#00ff9d" font-size="9">GPIO5 → 3.3V PWM</text>
+
+  <!-- RGB LED -->
+  <rect x="560" y="180" width="160" height="56" rx="8" fill="#1a2235" stroke="#00ff9d" stroke-width="1.5"/>
+  <rect x="560" y="180" width="160" height="8" rx="4" fill="url(#greenGrad)"/>
+  <text x="640" y="204" text-anchor="middle" fill="#e8f0fe" font-size="12" font-weight="bold">RGB LED</text>
+  <text x="640" y="220" text-anchor="middle" fill="#4a6080" font-size="10">5mm Common Cathode</text>
+  <text x="640" y="232" text-anchor="middle" fill="#00ff9d" font-size="9">GPIO 18/19/21 → 150Ω</text>
+
+  <!-- Arrows: ESP32 → actuators -->
+  <line x1="515" y1="210" x2="558" y2="135" stroke="#00ff9d" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6" marker-end="url(#arrow-green)"/>
+  <line x1="515" y1="235" x2="558" y2="210" stroke="#00ff9d" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6" marker-end="url(#arrow-green)"/>
+
+  <!-- ═══ BLE ARROW ═══ -->
+  <line x1="405" y1="360" x2="405" y2="420" stroke="#00e5ff" stroke-width="2" opacity="0.7" marker-end="url(#arrow)"/>
+  <rect x="360" y="374" width="90" height="20" rx="4" fill="#0a0e1a"/>
+  <text x="405" y="387" text-anchor="middle" fill="#00e5ff" font-size="10" font-weight="bold">BLE</text>
+
+  <!-- ═══ LAYER 4: WEB DASHBOARD ═══ -->
+  <text x="200" y="450" fill="#4a6080" font-size="10" letter-spacing="2">DASHBOARD LAYER</text>
+  <rect x="100" y="460" width="620" height="180" rx="12" fill="#0f1929" stroke="#2E75B6" stroke-width="2"/>
+  <rect x="100" y="460" width="620" height="10" rx="6" fill="url(#blueGrad)"/>
+  <text x="410" y="488" text-anchor="middle" fill="#2E75B6" font-size="13" font-weight="bold" letter-spacing="1">KNEESYNC WEB DASHBOARD</text>
+  <text x="410" y="502" text-anchor="middle" fill="#4a6080" font-size="10">Chrome / Edge — Web Bluetooth API — python3 -m http.server</text>
+
+  <!-- Dashboard panels -->
+  <rect x="115" y="514" width="130" height="110" rx="6" fill="#1a2235" stroke="#1e2d45" stroke-width="1"/>
+  <text x="180" y="534" text-anchor="middle" fill="#00e5ff" font-size="11" font-weight="bold">Live Monitor</text>
+  <text x="180" y="550" text-anchor="middle" fill="#4a6080" font-size="9">Angle gauge</text>
+  <text x="180" y="563" text-anchor="middle" fill="#4a6080" font-size="9">Live chart</text>
+  <text x="180" y="576" text-anchor="middle" fill="#4a6080" font-size="9">Rep / Set counter</text>
+  <text x="180" y="589" text-anchor="middle" fill="#4a6080" font-size="9">Session stats</text>
+
+  <rect x="260" y="514" width="130" height="110" rx="6" fill="#1a2235" stroke="#1e2d45" stroke-width="1"/>
+  <text x="325" y="534" text-anchor="middle" fill="#00e5ff" font-size="11" font-weight="bold">Session History</text>
+  <text x="325" y="550" text-anchor="middle" fill="#4a6080" font-size="9">Max angle trend</text>
+  <text x="325" y="563" text-anchor="middle" fill="#4a6080" font-size="9">Reps per session</text>
+  <text x="325" y="576" text-anchor="middle" fill="#4a6080" font-size="9">Session log</text>
+
+  <rect x="405" y="514" width="130" height="110" rx="6" fill="#1a2235" stroke="#1e2d45" stroke-width="1"/>
+  <text x="470" y="534" text-anchor="middle" fill="#00e5ff" font-size="11" font-weight="bold">Doctor Panel</text>
+  <text x="470" y="550" text-anchor="middle" fill="#4a6080" font-size="9">Patient ROM progress</text>
+  <text x="470" y="563" text-anchor="middle" fill="#4a6080" font-size="9">Compliance tracking</text>
+  <text x="470" y="576" text-anchor="middle" fill="#4a6080" font-size="9">Swelling / HR alerts</text>
+
+  <rect x="550" y="514" width="155" height="110" rx="6" fill="#1a2235" stroke="#1e2d45" stroke-width="1"/>
+  <text x="627" y="534" text-anchor="middle" fill="#00e5ff" font-size="11" font-weight="bold">Calibration</text>
+  <text x="627" y="550" text-anchor="middle" fill="#4a6080" font-size="9">2-pose guided flow</text>
+  <text x="627" y="563" text-anchor="middle" fill="#4a6080" font-size="9">Target angle input</text>
+  <text x="627" y="576" text-anchor="middle" fill="#4a6080" font-size="9">Session zero-point</text>
+
+  <!-- BLE payload label -->
+  <rect x="730" y="300" width="230" height="110" rx="8" fill="#0f1929" stroke="#00e5ff" stroke-width="1" opacity="0.9"/>
+  <text x="845" y="320" text-anchor="middle" fill="#00e5ff" font-size="11" font-weight="bold">BLE Payload (CSV)</text>
+  <text x="745" y="340" fill="#4a6080" font-size="10">angle</text>
+  <text x="840" y="340" fill="#e8f0fe" font-size="10">Knee flexion in degrees</text>
+  <text x="745" y="356" fill="#4a6080" font-size="10">reps</text>
+  <text x="840" y="356" fill="#e8f0fe" font-size="10">Total rep count</text>
+  <text x="745" y="372" fill="#4a6080" font-size="10">sets</text>
+  <text x="840" y="372" fill="#e8f0fe" font-size="10">Completed sets</text>
+  <text x="745" y="388" fill="#4a6080" font-size="10">temp</text>
+  <text x="840" y="388" fill="#e8f0fe" font-size="10">Knee surface °C</text>
+  <text x="745" y="404" fill="#4a6080" font-size="10">bpm</text>
+  <text x="840" y="404" fill="#e8f0fe" font-size="10">Heart rate</text>
+  <line x1="515" y1="340" x2="728" y2="340" stroke="#00e5ff" stroke-width="1" stroke-dasharray="4 3" opacity="0.4"/>
+
+  <!-- Legend -->
+  <rect x="730" y="430" width="230" height="110" rx="8" fill="#0f1929" stroke="#1e2d45" stroke-width="1"/>
+  <text x="845" y="450" text-anchor="middle" fill="#4a6080" font-size="10" letter-spacing="2">FEEDBACK ZONES</text>
+  <circle cx="750" cy="468" r="6" fill="#0000ff" opacity="0.7"/>
+  <text x="762" y="472" fill="#e8f0fe" font-size="11">Blue — Keep bending</text>
+  <circle cx="750" cy="490" r="6" fill="#00ff00" opacity="0.7"/>
+  <text x="762" y="494" fill="#e8f0fe" font-size="11">Green — Hold here (target)</text>
+  <circle cx="750" cy="512" r="6" fill="#ff0000" opacity="0.7"/>
+  <text x="762" y="516" fill="#e8f0fe" font-size="11">Red — Over extended</text>
+  <circle cx="750" cy="534" r="6" fill="#00e5ff" opacity="0.7"/>
+  <text x="762" y="538" fill="#e8f0fe" font-size="11">Cyan — Alert (temp / HR)</text>
+</svg>

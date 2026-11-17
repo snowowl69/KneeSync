@@ -1,0 +1,709 @@
+
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00e5ff;
+    --accent2: #00ff9d;
+    --warn: #ff6b35;
+    --danger: #ff2d55;
+    --text: #e8f0fe;
+    --muted: #4a6080;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: transparent; }
+
+  #demo-section {
+    background: var(--bg);
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    color: var(--text);
+    padding: 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  #demo-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .demo-header {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .demo-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .demo-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .demo-title span { color: var(--accent); }
+  .demo-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .demo-stage {
+    display: grid;
+    grid-template-columns: 1fr 420px 1fr;
+    gap: 0;
+    align-items: center;
+    position: relative;
+    min-height: 540px;
+  }
+
+  /* LEFT: Sensor Legend */
+  .sensor-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-right: 32px;
+  }
+  .sensor-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .sensor-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sensor-color), transparent);
+    opacity: 0.6;
+  }
+  .sensor-card.active {
+    border-color: var(--sensor-color);
+    box-shadow: 0 0 18px -4px var(--sensor-color);
+  }
+  .sensor-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sensor-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .sensor-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--sensor-color);
+    line-height: 1;
+    text-shadow: 0 0 14px var(--sensor-color);
+  }
+  .sensor-val .unit { font-size: 13px; opacity: 0.7; }
+  .sensor-desc { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+
+  /* Signal pulse animation */
+  .signal-line {
+    position: absolute;
+    top: 50%;
+    right: -32px;
+    width: 32px;
+    height: 2px;
+    overflow: visible;
+  }
+  .signal-dot {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    top: -2px;
+    background: var(--sensor-color);
+    box-shadow: 0 0 8px var(--sensor-color);
+    animation: travel-right 1.2s ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes travel-right {
+    0% { left: 0; opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+  }
+  .signal-dot:nth-child(2) { animation-delay: 0.4s; }
+  .signal-dot:nth-child(3) { animation-delay: 0.8s; }
+
+  /* CENTER: SVG Person */
+  .person-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .person-svg-container {
+    position: relative;
+    width: 280px;
+    height: 480px;
+  }
+
+  /* Sensor hotspot badges */
+  .sensor-badge {
+    position: absolute;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s;
+    z-index: 10;
+  }
+  .sensor-badge:hover { transform: scale(1.2); }
+  .badge-flex { background: rgba(0,229,255,0.2); border: 2px solid var(--accent); color: var(--accent); top: 295px; left: 108px; }
+  .badge-temp { background: rgba(255,107,53,0.2); border: 2px solid var(--warn); color: var(--warn); top: 320px; left: 145px; }
+  .badge-hr   { background: rgba(255,45,85,0.2); border: 2px solid var(--danger); color: var(--danger); top: 180px; left: 118px; }
+
+  @keyframes badge-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+    50% { box-shadow: 0 0 0 6px rgba(0,0,0,0); }
+  }
+  .badge-flex { animation: badge-pulse-cyan 1.5s infinite; }
+  .badge-temp { animation: badge-pulse-warn 1.5s infinite 0.5s; }
+  .badge-hr   { animation: badge-pulse-red 1.5s infinite 1s; }
+  @keyframes badge-pulse-cyan { 0%,100%{box-shadow:0 0 0 0 rgba(0,229,255,0.5)} 50%{box-shadow:0 0 0 8px rgba(0,229,255,0)} }
+  @keyframes badge-pulse-warn { 0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,0.5)} 50%{box-shadow:0 0 0 8px rgba(255,107,53,0)} }
+  @keyframes badge-pulse-red  { 0%,100%{box-shadow:0 0 0 0 rgba(255,45,85,0.5)} 50%{box-shadow:0 0 0 8px rgba(255,45,85,0)} }
+
+  /* Exercise step indicator */
+  .exercise-label {
+    margin-top: 20px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 20px;
+  }
+  .exercise-step { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; margin-bottom: 4px; }
+  .exercise-name { font-size: 14px; font-weight: 600; color: var(--accent2); }
+
+  /* RIGHT: Data flow + dashboard preview */
+  .dashboard-panel {
+    padding-left: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .transmission-header {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .data-stream-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .data-stream-row::after {
+    content: '';
+    position: absolute;
+    left: -100%; top: 0; bottom: 0;
+    width: 60%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    animation: shimmer 2s ease-in-out infinite;
+  }
+  .data-stream-row:nth-child(2)::after { animation-delay: 0.66s; }
+  .data-stream-row:nth-child(3)::after { animation-delay: 1.33s; }
+  @keyframes shimmer { to { left: 150%; } }
+
+  .stream-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; animation: pulse-dot 1.5s infinite; }
+  .stream-label { font-size: 12px; color: var(--muted); flex: 1; }
+  .stream-val { font-family: 'Space Mono', monospace; font-size: 14px; }
+  @keyframes pulse-dot { 0%,100%{opacity:1; transform:scale(1)} 50%{opacity:0.5; transform:scale(0.7)} }
+
+  .mini-chart-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 4px;
+  }
+  .mini-chart-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  canvas.mini { width: 100% !important; height: 90px !important; }
+
+  /* BLE Cloud indicator */
+  .ble-cloud {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(0,229,255,0.06);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 10px;
+    margin-top: 4px;
+  }
+  .ble-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(0,229,255,0.15);
+    border: 1px solid rgba(0,229,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .ble-text { font-size: 12px; }
+  .ble-title { color: var(--accent); font-weight: 600; margin-bottom: 2px; }
+  .ble-sub { color: var(--muted); font-size: 11px; }
+
+  /* Animated knee flex SVG */
+  #leg-group { transform-origin: 140px 310px; }
+
+  /* Transmission line from person to right */
+  .tx-lines {
+    position: absolute;
+    right: -32px; top: 0; bottom: 0;
+    width: 32px;
+    pointer-events: none;
+  }
+
+  @keyframes blink-border {
+    0%, 100% { border-color: var(--border); }
+    50% { border-color: var(--accent); }
+  }
+</style>
+
+<div id="demo-section">
+  <div class="demo-header">
+    <div class="demo-eyebrow">How it works</div>
+    <div class="demo-title">Smart Sleeve in <span>Action</span></div>
+    <div class="demo-sub">Three embedded sensors continuously capture real-time biomechanical and physiological data, transmitting wirelessly to the doctor's dashboard.</div>
+  </div>
+
+  <div class="demo-stage">
+
+    <!-- LEFT: Sensors -->
+    <div class="sensor-panel">
+
+      <div class="sensor-card" id="card-flex" style="--sensor-color: #00e5ff;">
+        <div class="sensor-label">Sensor 01</div>
+        <div class="sensor-name">Flex Sensor</div>
+        <div class="sensor-val"><span id="val-flex">0</span><span class="unit">°</span></div>
+        <div class="sensor-desc">Embedded flex resistor measures precise knee flexion angle during every rep.</div>
+        <div class="signal-line" style="background: linear-gradient(90deg, rgba(0,229,255,0.4), transparent);">
+          <div class="signal-dot"></div>
+          <div class="signal-dot"></div>
+          <div class="signal-dot"></div>
+        </div>
+      </div>
+
+      <div class="sensor-card" id="card-temp" style="--sensor-color: #ff6b35;">
+        <div class="sensor-label">Sensor 02</div>
+        <div class="sensor-name">Temperature Sensor</div>
+        <div class="sensor-val"><span id="val-temp">36.5</span><span class="unit">°C</span></div>
+        <div class="sensor-desc">Infrared surface sensor monitors joint warmth — early indicator of post-exercise swelling.</div>
+        <div class="signal-line" style="background: linear-gradient(90deg, rgba(255,107,53,0.4), transparent);">
+          <div class="signal-dot"></div>
+          <div class="signal-dot"></div>
+        </div>
+      </div>
+
+      <div class="sensor-card" id="card-hr" style="--sensor-color: #ff2d55;">
+        <div class="sensor-label">Sensor 03</div>
+        <div class="sensor-name">Heart Rate Monitor</div>
+        <div class="sensor-val"><span id="val-hr">72</span><span class="unit"> bpm</span></div>
+        <div class="sensor-desc">Photoplethysmography (PPG) sensor tracks exercise intensity to prevent overexertion.</div>
+        <div class="signal-line" style="background: linear-gradient(90deg, rgba(255,45,85,0.4), transparent);">
+          <div class="signal-dot"></div>
+          <div class="signal-dot"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CENTER: Person doing exercise -->
+    <div class="person-wrap">
+      <div class="person-svg-container">
+        <svg width="280" height="480" viewBox="0 0 280 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sleeveGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.3"/>
+              <stop offset="50%" stop-color="#00ff9d" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.3"/>
+            </linearGradient>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2a3f5f"/>
+              <stop offset="100%" stop-color="#1a2a40"/>
+            </linearGradient>
+            <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c9936a"/>
+              <stop offset="100%" stop-color="#b07a52"/>
+            </linearGradient>
+            <filter id="glow-cyan">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Chair/bench seat -->
+          <rect x="40" y="340" width="200" height="10" rx="4" fill="#1e2d45"/>
+          <rect x="60" y="350" width="8" height="80" rx="3" fill="#1a2235"/>
+          <rect x="212" y="350" width="8" height="80" rx="3" fill="#1a2235"/>
+
+          <!-- Static upper body group -->
+          <!-- Torso -->
+          <rect x="95" y="155" width="90" height="100" rx="14" fill="url(#bodyGrad)" stroke="#2a3f5f" stroke-width="1"/>
+          <!-- Shirt detail lines -->
+          <line x1="140" y1="165" x2="140" y2="245" stroke="#243554" stroke-width="1" stroke-dasharray="3 4"/>
+
+          <!-- Head -->
+          <circle cx="140" cy="120" r="36" fill="url(#skinGrad)"/>
+          <!-- Hair -->
+          <path d="M104 110 Q110 76 140 78 Q170 76 176 110 Q172 90 140 88 Q108 90 104 110Z" fill="#4a2e18"/>
+          <!-- Eyes -->
+          <circle cx="128" cy="116" r="4" fill="#fff"/>
+          <circle cx="128" cy="116" r="2.5" fill="#3a2010"/>
+          <circle cx="152" cy="116" r="4" fill="#fff"/>
+          <circle cx="152" cy="116" r="2.5" fill="#3a2010"/>
+          <!-- Smile — determined face during exercise -->
+          <path d="M131 130 Q140 136 149 130" stroke="#8a5a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+          <!-- Left arm (resting on lap) -->
+          <path d="M95 175 Q70 200 68 240" stroke="#c9936a" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <circle cx="67" cy="248" r="10" fill="#c9936a"/>
+
+          <!-- Right arm (raised, gripping) -->
+          <path d="M185 175 Q210 200 212 240" stroke="#c9936a" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <circle cx="213" cy="248" r="10" fill="#c9936a"/>
+
+          <!-- THIGH (static, seated) -->
+          <path d="M100 260 Q100 280 104 340 L176 340 Q180 280 180 260 Z" fill="#2a3f5f" stroke="#1e2d45" stroke-width="1" rx="8"/>
+
+          <!-- ANIMATED LOWER LEG GROUP -->
+          <g id="leg-group">
+            <!-- Lower leg (shin) -->
+            <path d="M104 340 Q102 380 105 420 L135 420 Q137 380 136 340Z" fill="#c9936a" stroke="none"/>
+            <path d="M144 340 Q143 380 145 420 L175 420 Q178 380 176 340Z" fill="#c9936a" stroke="none"/>
+            <!-- Foot -->
+            <ellipse cx="120" cy="422" rx="20" ry="10" fill="#8a5a3a"/>
+            <ellipse cx="160" cy="422" rx="20" ry="10" fill="#8a5a3a"/>
+            <!-- Shoe details -->
+            <ellipse cx="120" cy="424" rx="22" ry="8" fill="#2a3f5f"/>
+            <ellipse cx="160" cy="424" rx="22" ry="8" fill="#2a3f5f"/>
+
+            <!-- ====== KNEE SLEEVE ====== -->
+            <!-- Sleeve body (semi-transparent tech fabric) -->
+            <rect x="99" y="310" width="82" height="55" rx="8" fill="url(#sleeveGrad)" stroke="rgba(0,229,255,0.6)" stroke-width="1.5"/>
+            <!-- Sleeve texture lines -->
+            <line x1="106" y1="318" x2="106" y2="358" stroke="rgba(0,229,255,0.15)" stroke-width="1"/>
+            <line x1="115" y1="314" x2="115" y2="362" stroke="rgba(0,229,255,0.1)" stroke-width="1"/>
+            <line x1="125" y1="312" x2="125" y2="363" stroke="rgba(0,229,255,0.1)" stroke-width="1"/>
+            <line x1="135" y1="312" x2="135" y2="363" stroke="rgba(0,229,255,0.1)" stroke-width="1"/>
+            <line x1="145" y1="312" x2="145" y2="363" stroke="rgba(0,229,255,0.1)" stroke-width="1"/>
+            <line x1="155" y1="314" x2="155" y2="362" stroke="rgba(0,229,255,0.1)" stroke-width="1"/>
+            <line x1="165" y1="318" x2="165" y2="358" stroke="rgba(0,229,255,0.15)" stroke-width="1"/>
+            <!-- Sleeve edge stitching -->
+            <rect x="99" y="308" width="82" height="6" rx="3" fill="rgba(0,229,255,0.3)" stroke="rgba(0,229,255,0.5)" stroke-width="0.5"/>
+            <rect x="99" y="359" width="82" height="6" rx="3" fill="rgba(0,229,255,0.3)" stroke="rgba(0,229,255,0.5)" stroke-width="0.5"/>
+
+            <!-- Flex sensor (small gold strip on side) -->
+            <rect id="flex-sensor" x="103" y="325" width="14" height="28" rx="3" fill="#cfb041" stroke="#e0c555" stroke-width="0.5" opacity="0.9"/>
+            <line x1="110" y1="328" x2="110" y2="350" stroke="#c8a030" stroke-width="1" stroke-dasharray="2 2"/>
+
+            <!-- Temp sensor (orange circular pad) -->
+            <circle id="temp-sensor" cx="155" cy="340" r="8" fill="rgba(255,107,53,0.5)" stroke="#ff6b35" stroke-width="1.5"/>
+            <circle cx="155" cy="340" r="4" fill="rgba(255,107,53,0.8)"/>
+
+            <!-- MCU / BLE module (small rectangle on sleeve) -->
+            <rect x="128" y="315" width="24" height="16" rx="3" fill="#0d1a2e" stroke="#2a4060" stroke-width="1"/>
+            <rect x="131" y="318" width="8" height="4" rx="1" fill="#1a3050"/>
+            <rect x="131" y="324" width="14" height="2" rx="1" fill="#0a5060"/>
+            <!-- BLE antenna squiggle -->
+            <path d="M150 320 Q154 318 154 323 Q154 328 150 326" stroke="#00e5ff" stroke-width="1" fill="none" opacity="0.7"/>
+
+            <!-- Sensor label tags -->
+            <text x="88" y="342" font-family="monospace" font-size="7" fill="#00e5ff" text-anchor="end" opacity="0.8">FLEX</text>
+            <text x="173" y="343" font-family="monospace" font-size="7" fill="#ff6b35" opacity="0.8">TEMP</text>
+          </g>
+
+          <!-- HR sensor on thigh (PPG optical) -->
+          <rect x="120" y="270" width="40" height="20" rx="5" fill="#1a0510" stroke="#ff2d55" stroke-width="1.2"/>
+          <circle cx="140" cy="280" r="5" fill="rgba(255,45,85,0.6)"/>
+          <circle cx="140" cy="280" r="2.5" fill="#ff2d55"/>
+          <text x="140" y="300" font-family="monospace" font-size="7" fill="#ff2d55" text-anchor="middle" opacity="0.8">PPG/HR</text>
+
+          <!-- Wireless signal rings emanating from MCU -->
+          <circle id="sig1" cx="152" cy="318" r="6" fill="none" stroke="rgba(0,229,255,0.7)" stroke-width="1" opacity="0"/>
+          <circle id="sig2" cx="152" cy="318" r="12" fill="none" stroke="rgba(0,229,255,0.4)" stroke-width="1" opacity="0"/>
+          <circle id="sig3" cx="152" cy="318" r="20" fill="none" stroke="rgba(0,229,255,0.2)" stroke-width="1" opacity="0"/>
+        </svg>
+
+        <!-- Sensor badges overlaid on SVG -->
+        <div class="sensor-badge badge-flex" title="Flex Sensor">F</div>
+        <div class="sensor-badge badge-temp" title="Temperature Sensor">T</div>
+        <div class="sensor-badge badge-hr" title="Heart Rate Sensor">♥</div>
+      </div>
+
+      <div class="exercise-label">
+        <div class="exercise-step">EXERCISE IN PROGRESS</div>
+        <div class="exercise-name" id="exercise-name">Seated Knee Extension</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Dashboard panel -->
+    <div class="dashboard-panel">
+      <div class="ble-cloud">
+        <div class="ble-icon">
+          <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
+            <path d="M7 1L11 5L7 9L11 13" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 9L3 13" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M7 9L3 5" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ble-text">
+          <div class="ble-title">BLE Transmission Active</div>
+          <div class="ble-sub">KneeSync sleeve → Cloud → Doctor Dashboard</div>
+        </div>
+      </div>
+
+      <div class="transmission-header">LIVE DATA STREAM</div>
+
+      <div class="data-stream-row">
+        <div class="stream-dot" style="background:#00e5ff; box-shadow: 0 0 6px #00e5ff;"></div>
+        <div class="stream-label">Knee Flexion Angle</div>
+        <div class="stream-val" style="color:#00e5ff;" id="stream-flex">—</div>
+      </div>
+
+      <div class="data-stream-row">
+        <div class="stream-dot" style="background:#ff6b35; box-shadow: 0 0 6px #ff6b35; animation-delay:0.5s;"></div>
+        <div class="stream-label">Surface Temperature</div>
+        <div class="stream-val" style="color:#ff6b35;" id="stream-temp">—</div>
+      </div>
+
+      <div class="data-stream-row">
+        <div class="stream-dot" style="background:#ff2d55; box-shadow: 0 0 6px #ff2d55; animation-delay:1s;"></div>
+        <div class="stream-label">Heart Rate</div>
+        <div class="stream-val" style="color:#ff2d55;" id="stream-hr">—</div>
+      </div>
+
+      <div class="mini-chart-wrap">
+        <div class="mini-chart-title">KNEE ANGLE — LIVE TRACE</div>
+        <canvas id="demo-chart" class="mini"></canvas>
+      </div>
+
+      <!-- Doctor alert preview -->
+      <div id="demo-alert" style="display:none; padding: 10px 14px; background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.4); border-radius: 10px; font-size: 12px; color: #ff6b35; font-weight: 600;">
+        ⚠ Alert sent to Dr. Patel — elevated temperature detected
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Bottom feature strip -->
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; border-top: 1px solid var(--border); padding-top: 36px;">
+    <div style="text-align:center; padding: 0 16px;">
+      <div style="font-family:'Space Mono',monospace; font-size:28px; color:var(--accent); margin-bottom:6px;">100ms</div>
+      <div style="font-size:13px; color:var(--muted);">Sensor sampling rate — high-resolution motion capture</div>
+    </div>
+    <div style="text-align:center; padding: 0 16px; border-left: 1px solid var(--border); border-right: 1px solid var(--border);">
+      <div style="font-family:'Space Mono',monospace; font-size:28px; color:var(--accent2); margin-bottom:6px;">±0.5°</div>
+      <div style="font-size:13px; color:var(--muted);">Angle accuracy — clinical-grade precision for ROM tracking</div>
+    </div>
+    <div style="text-align:center; padding: 0 16px;">
+      <div style="font-family:'Space Mono',monospace; font-size:28px; color:var(--warn); margin-bottom:6px;">BLE 5.0</div>
+      <div style="font-size:13px; color:var(--muted);">Low-energy wireless — 8hr battery life per session</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+  let simT = 0;
+  let simBioT = 0;
+  let angleHistory = Array(50).fill(0);
+  let alertShown = false;
+  let alertTimer = null;
+
+  // Init mini chart
+  const ctx = document.getElementById('demo-chart').getContext('2d');
+  const demoChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: Array(50).fill(''),
+      datasets: [{
+        data: angleHistory,
+        borderColor: '#00e5ff',
+        borderWidth: 2,
+        fill: true,
+        backgroundColor: 'rgba(0,229,255,0.08)',
+        pointRadius: 0,
+        tension: 0.4
+      }, {
+        data: Array(50).fill(90),
+        borderColor: 'rgba(0,255,157,0.35)',
+        borderWidth: 1,
+        borderDash: [4, 4],
+        pointRadius: 0,
+        fill: false
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      scales: {
+        x: { display: false },
+        y: {
+          min: 0, max: 130,
+          grid: { color: 'rgba(255,255,255,0.04)' },
+          ticks: { color: '#4a6080', font: { size: 9 }, stepSize: 30 }
+        }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  // Wireless signal animation
+  let sigStep = 0;
+  function animateSignal() {
+    const rings = ['sig1','sig2','sig3'];
+    rings.forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.style.opacity = '0';
+      el.style.transition = '';
+    });
+    setTimeout(() => {
+      document.getElementById('sig1').style.transition = 'opacity 0.3s';
+      document.getElementById('sig1').style.opacity = '1';
+    }, 0);
+    setTimeout(() => {
+      document.getElementById('sig2').style.transition = 'opacity 0.3s';
+      document.getElementById('sig2').style.opacity = '1';
+    }, 200);
+    setTimeout(() => {
+      document.getElementById('sig3').style.transition = 'opacity 0.3s';
+      document.getElementById('sig3').style.opacity = '1';
+    }, 400);
+    setTimeout(() => {
+      rings.forEach(id => {
+        document.getElementById(id).style.transition = 'opacity 0.6s';
+        document.getElementById(id).style.opacity = '0';
+      });
+    }, 700);
+  }
+  setInterval(animateSignal, 1400);
+
+  // Knee animation — rotate lower leg
+  let legAngle = 0;
+  function setKneeAngle(deg) {
+    const clamp = Math.min(Math.max(deg, 0), 110);
+    const legEl = document.getElementById('leg-group');
+    legEl.style.transition = 'transform 0.08s ease-out';
+    legEl.style.transform = `rotate(${-clamp}deg)`;
+  }
+
+  const exercises = [
+    'Seated Knee Extension',
+    'Terminal Knee Extension',
+    'Mini Squat Holds',
+    'Heel Slides'
+  ];
+  let exIdx = 0;
+
+  // Main simulation loop
+  setInterval(() => {
+    simT += 0.05;
+    simBioT += 0.01;
+
+    // Knee angle: realistic exercise curve
+    const angle = Math.max(0, Math.min(115,
+      52 + 48 * Math.sin(simT) + 6 * Math.sin(simT * 2.5) + (Math.random() - 0.5) * 3
+    ));
+    const rounded = Math.round(angle);
+
+    // Temp: slowly rises with activity
+    const temp = 36.5 + 0.8 * Math.abs(Math.sin(simBioT * 0.4)) + (Math.random() - 0.5) * 0.12;
+    const tempR = Math.round(temp * 10) / 10;
+
+    // HR: rises with angle intensity
+    const hr = Math.round(72 + 38 * Math.abs(Math.sin(simBioT * 0.5)) + (Math.random() - 0.5) * 3);
+
+    // Update sensor cards
+    document.getElementById('val-flex').textContent = rounded;
+    document.getElementById('val-temp').textContent = tempR.toFixed(1);
+    document.getElementById('val-hr').textContent = hr;
+
+    // Update stream values
+    document.getElementById('stream-flex').textContent = rounded + '°';
+    document.getElementById('stream-temp').textContent = tempR.toFixed(1) + '°C';
+    document.getElementById('stream-hr').textContent = hr + ' bpm';
+
+    // Highlight active sensor card based on what's changing
+    document.getElementById('card-flex').classList.toggle('active', true);
+
+    // Knee SVG animation
+    setKneeAngle(rounded * 0.85);
+
+    // Chart update
+    angleHistory.push(rounded);
+    angleHistory.shift();
+    demoChart.data.datasets[0].data = [...angleHistory];
+    demoChart.update('none');
+
+    // Temperature alert (simulate briefly)
+    if (tempR > 37.3 && !alertShown) {
+      alertShown = true;
+      document.getElementById('demo-alert').style.display = 'block';
+      document.getElementById('card-temp').classList.add('active');
+      alertTimer = setTimeout(() => {
+        document.getElementById('demo-alert').style.display = 'none';
+        alertShown = false;
+      }, 5000);
+    }
+
+    // HR card active when elevated
+    document.getElementById('card-hr').classList.toggle('active', hr > 100);
+    document.getElementById('card-temp').classList.toggle('active', tempR > 37.1);
+
+  }, 120);
+
+  // Rotate exercise name every 8s
+  setInterval(() => {
+    exIdx = (exIdx + 1) % exercises.length;
+    const el = document.getElementById('exercise-name');
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.4s';
+    setTimeout(() => {
+      el.textContent = exercises[exIdx];
+      el.style.opacity = '1';
+    }, 400);
+  }, 8000);
+</script>

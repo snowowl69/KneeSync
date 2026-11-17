@@ -1,0 +1,22 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# wokwi.toml  —  KneeSync Wokwi Simulation
+# ─────────────────────────────────────────────────────────────────────────────
+# CHOOSE ONE block below depending on your build system, then DELETE the other.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── OPTION A: PlatformIO (recommended for VS Code) ───────────────────────────
+[wokwi]
+version = 1
+elf     = ".pio/build/esp32dev/firmware.elf"
+firmware = ".pio/build/esp32dev/firmware.bin"
+
+# ── OPTION B: Arduino IDE 2 ──────────────────────────────────────────────────
+# [wokwi]
+# version  = 1
+# elf      = "build/esp32.esp32.esp32/KneeSync_sim.ino.elf"
+# firmware = "build/esp32.esp32.esp32/KneeSync_sim.ino.bin"
+
+# ── Network: route ESP32 traffic to host machine ─────────────────────────────
+[[net.forward]]
+from = "172.17.212.236:5000"
+to = "localhost:5000"
